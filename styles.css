@@ -122,11 +122,17 @@ main {
   align-items: center;
 }
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   min-height: 40px;
   border: 1.5px solid var(--navy);
   border-radius: 9px;
   padding: 0 20px;
   font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
   transition: 0.15s ease;
   white-space: nowrap;
 }
@@ -358,24 +364,38 @@ main {
 .tabs {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 4px;
   border: 1.5px solid var(--line);
-  border-radius: 9px;
-  padding: 3px;
+  border-radius: 10px;
+  padding: 4px;
   margin: 12px 0 22px;
-  background: #f7f9fc;
+  background: #f1f5f9;
 }
 .tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-height: 38px;
+  border: none;
+  background: transparent;
   border-radius: 7px;
-  color: #334155;
-  font-size: 11px;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.15s ease;
+}
+.tabs button:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.7);
+  color: #0f172a;
 }
 .tabs .active {
   background: var(--navy);
   color: white;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
 }
 .tabs .accent-active {
   background: var(--rust);
+  color: white;
 }
 .field {
   display: flex;
