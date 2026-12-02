@@ -1255,6 +1255,20 @@ input, select, textarea {
 .modal-actions .btn {
   flex: 1;
 }
+.modal-badge.ong {
+  color: var(--navy);
+  background: #eaf3f8;
+}
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.modal-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
 
 /* Validação monetária PIX (Heurística 1, 4 & 5) */
 .input-error {

@@ -322,6 +322,64 @@ function renderHome() {
           `).join('')}
         </div>
       </section>
+
+      ${appState.showAddItemModal ? `
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-add-item-title">
+          <form class="modal-card" novalidate onsubmit="handleNewItemSubmit(event)">
+            <span class="modal-badge ong">GESTÃO DA DESPENSA • NOVO INSUMO</span>
+            <h2 id="modal-add-item-title">Cadastrar novo item na despensa</h2>
+            <p>Defina o insumo, a meta mensal e o estoque atual para cálculo automático do estado.</p>
+
+            <div class="modal-form">
+              <label class="field">
+                <span>Nome do item e embalagem *</span>
+                <input id="new-item-name" type="text" placeholder="Ex.: Óleo de soja (garrafa 900ml)" required />
+                <small id="new-item-name-hint" class="input-hint"></small>
+              </label>
+
+              <div class="modal-form-row">
+                <label class="field">
+                  <span>Categoria</span>
+                  <select id="new-item-category">
+                    <option value="Despensa Básica">Despensa Básica</option>
+                    <option value="Alimentação Infantil">Alimentação Infantil</option>
+                    <option value="Higiene e Limpeza">Higiene e Limpeza</option>
+                    <option value="Vestuário e Acolhimento">Vestuário e Acolhimento</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Unidade</span>
+                  <select id="new-item-unit">
+                    <option value="un.">un.</option>
+                    <option value="pacotes">pacotes</option>
+                    <option value="latas">latas</option>
+                    <option value="litros">litros</option>
+                    <option value="kits">kits</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="modal-form-row">
+                <label class="field">
+                  <span>Meta mensal (mínimo) *</span>
+                  <input id="new-item-target" type="number" min="1" value="20" required />
+                </label>
+
+                <label class="field">
+                  <span>Quantidade atual em estoque *</span>
+                  <input id="new-item-qty" type="number" min="0" value="4" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 18px;">
+              <button type="button" class="btn btn-outline" onclick="closeAddItemModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">+ Cadastrar item</button>
+            </div>
+          </form>
+        </div>
+      ` : ''}
     </main>
   `;
 }
@@ -773,6 +831,64 @@ function renderConfirmation() {
           <a class="btn btn-primary" href="perfil.html">Acompanhar no meu histórico →</a>
         </div>
       </section>
+
+      ${appState.showAddItemModal ? `
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-add-item-title">
+          <form class="modal-card" novalidate onsubmit="handleNewItemSubmit(event)">
+            <span class="modal-badge ong">GESTÃO DA DESPENSA • NOVO INSUMO</span>
+            <h2 id="modal-add-item-title">Cadastrar novo item na despensa</h2>
+            <p>Defina o insumo, a meta mensal e o estoque atual para cálculo automático do estado.</p>
+
+            <div class="modal-form">
+              <label class="field">
+                <span>Nome do item e embalagem *</span>
+                <input id="new-item-name" type="text" placeholder="Ex.: Óleo de soja (garrafa 900ml)" required />
+                <small id="new-item-name-hint" class="input-hint"></small>
+              </label>
+
+              <div class="modal-form-row">
+                <label class="field">
+                  <span>Categoria</span>
+                  <select id="new-item-category">
+                    <option value="Despensa Básica">Despensa Básica</option>
+                    <option value="Alimentação Infantil">Alimentação Infantil</option>
+                    <option value="Higiene e Limpeza">Higiene e Limpeza</option>
+                    <option value="Vestuário e Acolhimento">Vestuário e Acolhimento</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Unidade</span>
+                  <select id="new-item-unit">
+                    <option value="un.">un.</option>
+                    <option value="pacotes">pacotes</option>
+                    <option value="latas">latas</option>
+                    <option value="litros">litros</option>
+                    <option value="kits">kits</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="modal-form-row">
+                <label class="field">
+                  <span>Meta mensal (mínimo) *</span>
+                  <input id="new-item-target" type="number" min="1" value="20" required />
+                </label>
+
+                <label class="field">
+                  <span>Quantidade atual em estoque *</span>
+                  <input id="new-item-qty" type="number" min="0" value="4" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 18px;">
+              <button type="button" class="btn btn-outline" onclick="closeAddItemModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">+ Cadastrar item</button>
+            </div>
+          </form>
+        </div>
+      ` : ''}
     </main>
   `;
 }
@@ -807,7 +923,7 @@ function renderAdmin() {
             <h1>Itens e critérios da despensa</h1>
             <p>O estado é atualizado automaticamente pelas entradas e saídas na plataforma (ajuste manual disponível para doações externas).</p>
           </div>
-          <button class="btn btn-primary" onclick="handleAddNewItem()">+ Cadastrar item</button>
+          <button type="button" class="btn btn-primary" onclick="openAddItemModal()">+ Cadastrar item</button>
         </div>
 
         <div class="admin-list">
@@ -852,6 +968,64 @@ function renderAdmin() {
           `).join('')}
         </div>
       </section>
+
+      ${appState.showAddItemModal ? `
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-add-item-title">
+          <form class="modal-card" novalidate onsubmit="handleNewItemSubmit(event)">
+            <span class="modal-badge ong">GESTÃO DA DESPENSA • NOVO INSUMO</span>
+            <h2 id="modal-add-item-title">Cadastrar novo item na despensa</h2>
+            <p>Defina o insumo, a meta mensal e o estoque atual para cálculo automático do estado.</p>
+
+            <div class="modal-form">
+              <label class="field">
+                <span>Nome do item e embalagem *</span>
+                <input id="new-item-name" type="text" placeholder="Ex.: Óleo de soja (garrafa 900ml)" required />
+                <small id="new-item-name-hint" class="input-hint"></small>
+              </label>
+
+              <div class="modal-form-row">
+                <label class="field">
+                  <span>Categoria</span>
+                  <select id="new-item-category">
+                    <option value="Despensa Básica">Despensa Básica</option>
+                    <option value="Alimentação Infantil">Alimentação Infantil</option>
+                    <option value="Higiene e Limpeza">Higiene e Limpeza</option>
+                    <option value="Vestuário e Acolhimento">Vestuário e Acolhimento</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Unidade</span>
+                  <select id="new-item-unit">
+                    <option value="un.">un.</option>
+                    <option value="pacotes">pacotes</option>
+                    <option value="latas">latas</option>
+                    <option value="litros">litros</option>
+                    <option value="kits">kits</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="modal-form-row">
+                <label class="field">
+                  <span>Meta mensal (mínimo) *</span>
+                  <input id="new-item-target" type="number" min="1" value="20" required />
+                </label>
+
+                <label class="field">
+                  <span>Quantidade atual em estoque *</span>
+                  <input id="new-item-qty" type="number" min="0" value="4" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 18px;">
+              <button type="button" class="btn btn-outline" onclick="closeAddItemModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">+ Cadastrar item</button>
+            </div>
+          </form>
+        </div>
+      ` : ''}
     </main>
   `;
 }
@@ -923,6 +1097,64 @@ function renderReceipts() {
           `).join('')}
         </div>
       </section>
+
+      ${appState.showAddItemModal ? `
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-add-item-title">
+          <form class="modal-card" novalidate onsubmit="handleNewItemSubmit(event)">
+            <span class="modal-badge ong">GESTÃO DA DESPENSA • NOVO INSUMO</span>
+            <h2 id="modal-add-item-title">Cadastrar novo item na despensa</h2>
+            <p>Defina o insumo, a meta mensal e o estoque atual para cálculo automático do estado.</p>
+
+            <div class="modal-form">
+              <label class="field">
+                <span>Nome do item e embalagem *</span>
+                <input id="new-item-name" type="text" placeholder="Ex.: Óleo de soja (garrafa 900ml)" required />
+                <small id="new-item-name-hint" class="input-hint"></small>
+              </label>
+
+              <div class="modal-form-row">
+                <label class="field">
+                  <span>Categoria</span>
+                  <select id="new-item-category">
+                    <option value="Despensa Básica">Despensa Básica</option>
+                    <option value="Alimentação Infantil">Alimentação Infantil</option>
+                    <option value="Higiene e Limpeza">Higiene e Limpeza</option>
+                    <option value="Vestuário e Acolhimento">Vestuário e Acolhimento</option>
+                  </select>
+                </label>
+
+                <label class="field">
+                  <span>Unidade</span>
+                  <select id="new-item-unit">
+                    <option value="un.">un.</option>
+                    <option value="pacotes">pacotes</option>
+                    <option value="latas">latas</option>
+                    <option value="litros">litros</option>
+                    <option value="kits">kits</option>
+                  </select>
+                </label>
+              </div>
+
+              <div class="modal-form-row">
+                <label class="field">
+                  <span>Meta mensal (mínimo) *</span>
+                  <input id="new-item-target" type="number" min="1" value="20" required />
+                </label>
+
+                <label class="field">
+                  <span>Quantidade atual em estoque *</span>
+                  <input id="new-item-qty" type="number" min="0" value="4" required />
+                </label>
+              </div>
+            </div>
+
+            <div class="modal-actions" style="margin-top: 18px;">
+              <button type="button" class="btn btn-outline" onclick="closeAddItemModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">+ Cadastrar item</button>
+            </div>
+          </form>
+        </div>
+      ` : ''}
     </main>
   `;
 }
@@ -1237,21 +1469,63 @@ window.handleChangeStockState = function(idx, newState) {
   showToast(`Estado de "${appState.stock[idx].name}" alterado com sucesso!`);
 };
 
-window.handleAddNewItem = function() {
-  const name = prompt('Nome do novo item para a despensa:', 'Óleo de soja (900ml)');
-  if (name) {
-    appState.stock.push({
-      name: name,
-      category: 'Alimentação Básica',
-      criterion: 'Meta da ONG: 20 un./mês',
-      adminCriterion: 'mínimo 20 un./mês',
-      state: 'lack',
-      updated: 'Atualizado agora'
-    });
-    persistState();
-    renderApp();
-    showToast('Novo item cadastrado na despensa!');
+window.openAddItemModal = function() {
+  appState.showAddItemModal = true;
+  persistState();
+  renderApp();
+  const input = document.getElementById('new-item-name');
+  if (input) input.focus();
+};
+
+window.closeAddItemModal = function() {
+  appState.showAddItemModal = false;
+  persistState();
+  renderApp();
+};
+
+window.handleNewItemSubmit = function(e) {
+  e.preventDefault();
+  const nameEl = document.getElementById('new-item-name');
+  const hintEl = document.getElementById('new-item-name-hint');
+  const catEl = document.getElementById('new-item-category');
+  const unitEl = document.getElementById('new-item-unit');
+  const targetEl = document.getElementById('new-item-target');
+  const qtyEl = document.getElementById('new-item-qty');
+
+  const name = nameEl ? nameEl.value.trim() : '';
+  if (!name) {
+    if (nameEl) nameEl.classList.add('input-error');
+    if (hintEl) {
+      hintEl.textContent = '⚠ Informe o nome do item para cadastrar.';
+      hintEl.className = 'input-hint error';
+    }
+    showToast('Informe o nome do item.');
+    return;
   }
+
+  const category = catEl ? catEl.value : 'Despensa Básica';
+  const unit = unitEl ? unitEl.value : 'un.';
+  const targetQty = Math.max(1, parseInt(targetEl ? targetEl.value : '20', 10) || 20);
+  const currentQty = Math.max(0, parseInt(qtyEl ? qtyEl.value : '0', 10) || 0);
+
+  const newItem = {
+    name,
+    category,
+    criterion: `Meta da ONG: ${targetQty} ${unit}/mês`,
+    adminCriterion: `mínimo ${targetQty} ${unit}/mês`,
+    currentQty,
+    targetQty,
+    unit,
+    state: 'lack',
+    updated: 'Atualizado agora (automático)'
+  };
+  newItem.state = computeAutoState(newItem);
+
+  appState.stock.push(newItem);
+  appState.showAddItemModal = false;
+  persistState();
+  renderApp();
+  showToast(`Item "${name}" cadastrado na despensa!`);
 };
 
 window.handleWalkinSubmit = function(e) {
