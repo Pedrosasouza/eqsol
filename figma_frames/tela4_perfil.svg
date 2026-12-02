@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 740" width="1220" height="740">
+  <rect id="bg-profile" x="0" y="0" width="1220" height="740" fill="#F4F6F9"/>
+  <g id="navbar-doador">
+          <rect x="0" y="0" width="1220" height="72" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <g id="brand-logo" transform="translate(24, 14)">
+      <rect x="0" y="0" width="44" height="44" rx="11" fill="#1B4965"/>
+      <path d="M22 9C19.5 9 17.5 10.8 17.5 13C17.5 16.5 22 19.8 22 19.8C22 19.8 26.5 16.5 26.5 13C26.5 10.8 24.5 9 22 9Z" fill="#EE6C4D"/>
+      <path d="M11 21H33M22 19V29M18 29H26" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <path d="M9 31C11.5 35.5 16.2 38 22 38C27.8 38 32.5 35.5 35 31" stroke="#EE6C4D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <text x="56" y="21" font-family="'Fraunces', Georgia, serif" font-size="20" font-weight="800" fill="#1B4965">EqSol</text>
+      <text x="56" y="38" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">Equilíbrio Solidário</text>
+    </g>
+          <g id="nav-user" transform="translate(916, 14)">
+            <g id="btn-inicio">
+              <rect x="0" y="0" width="144" height="44" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+              <text x="20" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">← Ver ONGs</text>
+            </g>
+            <g id="btn-sair" transform="translate(156, 0)">
+              <rect x="0" y="0" width="124" height="44" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+              <text x="46" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#334155">Sair</text>
+            </g>
+          </g>
+        </g>
+
+  <!-- Coluna Esquerda: Cartão de Identificação do Doador (Campos em modo leitura limpo, CPF mascarado) -->
+  <g id="card-donor-data" transform="translate(24, 92)">
+    <rect x="0" y="0" width="380" height="608" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+    <g id="avatar-lucas" transform="translate(148, 28)">
+      <circle cx="42" cy="42" r="40" fill="#EBF3F8" stroke="#1B4965" stroke-width="2.5"/>
+      <path d="M18 74C22 60 31 54 42 54C53 54 62 60 66 74" fill="#1B4965"/>
+      <circle cx="42" cy="33" r="14" fill="#F4C29F"/>
+      <path d="M28 30C28 21 34 16 42 16C50 16 56 21 56 30C52 27 47 26 42 26C37 26 32 27 28 30Z" fill="#1E293B"/>
+    </g>
+    <text x="132" y="136" font-family="'Fraunces', Georgia, serif" font-size="19" font-weight="800" fill="#1B4965">Lucas Mendes</text>
+    <text x="98" y="156" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#475569">Doador comunitário desde out/2026</text>
+
+    <!-- Blocos de dados em Modo Leitura (não parecem inputs abertos) -->
+    <g id="info-email" transform="translate(28, 184)">
+      <rect x="0" y="0" width="324" height="64" rx="10" fill="#F8FAFC"/>
+      <text x="16" y="24" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">E-MAIL CADASTRADO</text>
+      <text x="16" y="46" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1E293B">lucas.mendes@usp.br</text>
+    </g>
+
+    <g id="info-cpf" transform="translate(28, 260)">
+      <rect x="0" y="0" width="324" height="64" rx="10" fill="#F8FAFC"/>
+      <text x="16" y="24" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">CPF (PROTEGIDO)</text>
+      <text x="16" y="46" font-family="'JetBrains Mono', Consolas, monospace" font-size="14" font-weight="700" fill="#1E293B">***.290.518-**</text>
+    </g>
+
+    <g id="info-bairro" transform="translate(28, 336)">
+      <rect x="0" y="0" width="324" height="64" rx="10" fill="#F8FAFC"/>
+      <text x="16" y="24" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">REGIÃO DE PREFERÊNCIA</text>
+      <text x="16" y="46" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1E293B">Vila Mariana / Centro — São Paulo</text>
+    </g>
+
+    <g id="info-resumo-impacto" transform="translate(28, 412)">
+      <rect x="0" y="0" width="324" height="64" rx="10" fill="#EBF3F8"/>
+      <text x="16" y="24" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#1B4965">CONTRIBUIÇÕES REGISTRADAS</text>
+      <text x="16" y="46" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="800" fill="#102E42">4 doações em 3 instituições</text>
+    </g>
+
+    <g id="btn-editar-cadastro" transform="translate(28, 512)">
+      <rect x="0" y="0" width="324" height="46" rx="10" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.5"/>
+      <text x="92" y="28" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1B4965">Editar dados cadastrais</text>
+    </g>
+  </g>
+
+  <!-- Coluna Direita: Histórico de Contribuições com Filtros e 4 Registros -->
+  <g id="card-donation-history" transform="translate(428, 92)">
+    <rect x="0" y="0" width="768" height="608" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="32" y="42" font-family="'Fraunces', Georgia, serif" font-size="21" font-weight="800" fill="#1B4965">Histórico de contribuições</text>
+    <text x="32" y="64" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#334155">Acompanhe o status de confirmação de cada doação realizada.</text>
+
+    <!-- Pílulas de Filtro do Histórico (44px) -->
+    <g id="history-filters" transform="translate(420, 22)">
+      <g id="hist-pill-all" transform="translate(0, 0)">
+        <rect x="0" y="0" width="104" height="44" rx="22" fill="#1B4965"/>
+        <text x="20" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Todas (4)</text>
+      </g>
+      <g id="hist-pill-pix" transform="translate(112, 0)">
+        <rect x="0" y="0" width="92" height="44" rx="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="22" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#334155">PIX (2)</text>
+      </g>
+      <g id="hist-pill-presencial" transform="translate(212, 0)">
+        <rect x="0" y="0" width="108" height="44" rx="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="18" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#334155">Física (2)</text>
+      </g>
+    </g>
+
+    <!-- Registro 1 (Aguardando conferência - mostra realismo!) -->
+    <g id="history-item-1" transform="translate(32, 92)">
+      <rect x="0" y="0" width="704" height="106" rx="12" fill="#FFF5F2" stroke="#F2A391" stroke-width="1.5"/>
+      <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16" font-weight="800" fill="#1E293B">Sabão em pó (pacote 1kg) — PIX (R$ 20,00)</text>
+      <text x="20" y="58" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">Lar Infantil Girassol • Hoje, 14h20</text>
+      <text x="20" y="80" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#475569">Protocolo #EQ-2026-8492</text>
+      <g id="hist-badge-1" transform="translate(476, 36)">
+        <rect x="0" y="0" width="208" height="32" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+        <g id="h-ic-1" transform="translate(10, 8)">
+      <circle cx="8" cy="8" r="6.5" stroke="#78350F" stroke-width="1.8" fill="none"/>
+      <path d="M8 4.5V8.5L10.5 10" stroke="#78350F" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </g>
+        <text x="30" y="21" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#78350F">Em conferência pela ONG</text>
+      </g>
+    </g>
+
+    <!-- Registro 2 -->
+    <g id="history-item-2" transform="translate(32, 212)">
+      <rect x="0" y="0" width="704" height="106" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16" font-weight="800" fill="#1E293B">Leite em pó integral (400g) — PIX (R$ 20,00)</text>
+      <text x="20" y="58" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">Lar Infantil Girassol • 02/11/2026</text>
+      <text x="20" y="80" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#475569">Protocolo #EQ-2026-7910</text>
+      <g id="hist-badge-2" transform="translate(496, 36)">
+        <rect x="0" y="0" width="188" height="32" rx="16" fill="#145A32"/>
+        <g id="h-ic-2" transform="translate(10, 8)">
+      <circle cx="8" cy="8" r="6.5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+      <path d="M5.2 8.2L7.1 10.1L11 6.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+        <text x="32" y="21" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Aplicado na despensa</text>
+      </g>
+    </g>
+
+    <!-- Registro 3 -->
+    <g id="history-item-3" transform="translate(32, 332)">
+      <rect x="0" y="0" width="704" height="106" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16" font-weight="800" fill="#1E293B">Cobertores térmicos — Entrega presencial (2 un.)</text>
+      <text x="20" y="58" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">Abrigo São Francisco • 25/10/2026</text>
+      <text x="20" y="80" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#475569">Protocolo #EQ-2026-7402</text>
+      <g id="hist-badge-3" transform="translate(496, 36)">
+        <rect x="0" y="0" width="188" height="32" rx="16" fill="#145A32"/>
+        <g id="h-ic-3" transform="translate(10, 8)">
+      <circle cx="8" cy="8" r="6.5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+      <path d="M5.2 8.2L7.1 10.1L11 6.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+        <text x="32" y="21" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Recebido na portaria</text>
+      </g>
+    </g>
+
+    <!-- Registro 4 -->
+    <g id="history-item-4" transform="translate(32, 452)">
+      <rect x="0" y="0" width="704" height="106" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16" font-weight="800" fill="#1E293B">Kits de higiene bucal — Entrega presencial (5 kits)</text>
+      <text x="20" y="58" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">Casa de Apoio Esperança • 14/10/2026</text>
+      <text x="20" y="80" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#475569">Protocolo #EQ-2026-6815</text>
+      <g id="hist-badge-4" transform="translate(496, 36)">
+        <rect x="0" y="0" width="188" height="32" rx="16" fill="#145A32"/>
+        <g id="h-ic-4" transform="translate(10, 8)">
+      <circle cx="8" cy="8" r="6.5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+      <path d="M5.2 8.2L7.1 10.1L11 6.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+        <text x="32" y="21" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Recebido na portaria</text>
+      </g>
+    </g>
+  </g>
+</svg>

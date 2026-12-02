@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" role="img" aria-label="Ilustração de despensa comunitária organizada com caixas de doação identificadas por prioridade">
+  <rect width="420" height="260" rx="18" fill="#13354B"/>
+  <circle cx="330" cy="70" r="68" fill="#1B4965"/>
+  <circle cx="85" cy="200" r="55" fill="#1B4965" opacity="0.6"/>
+  <rect x="44" y="42" width="332" height="178" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+  <line x1="44" y1="104" x2="376" y2="104" stroke="#CBD5E1" stroke-width="3"/>
+  <line x1="44" y1="164" x2="376" y2="164" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="64" y="56" width="136" height="38" rx="8" fill="#FFF4F1" stroke="#B83B1D" stroke-width="2" stroke-dasharray="5 3"/>
+  <circle cx="84" cy="75" r="10" fill="#B83B1D"/>
+  <path d="M84 70V76M84 80H84.01" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="102" y="72" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#B83B1D">EM FALTA</text>
+  <text x="102" y="85" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#2B2D42">Sabão e Leite</text>
+  <rect x="214" y="56" width="142" height="38" rx="8" fill="#B83B1D"/>
+  <text x="230" y="79" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">PIX ou Entrega direta</text>
+  <rect x="64" y="116" width="180" height="38" rx="8" fill="#F2FAF6" stroke="#186A3B" stroke-width="1.8"/>
+  <circle cx="84" cy="135" r="10" fill="#186A3B"/>
+  <path d="M79.5 135L82.5 138L88.5 132" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="102" y="132" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#186A3B">SUFICIENTE</text>
+  <text x="102" y="145" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="600" fill="#2B2D42">Arroz tipo 1 (5kg)</text>
+  <rect x="260" y="118" width="44" height="36" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/>
+  <rect x="312" y="118" width="44" height="36" rx="5" fill="#E2E8F0" stroke="#475569" stroke-width="1.5"/>
+  <rect x="64" y="174" width="292" height="36" rx="8" fill="#F1F5F9" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="84" cy="192" r="10" fill="#475569"/>
+  <path d="M80 192H88" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+  <text x="102" y="189" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="800" fill="#334155">EM EXCESSO — PRIORIZE OUTROS ITENS</text>
+  <text x="102" y="202" font-family="'Plus Jakarta Sans', sans-serif" font-size="10.5" font-weight="600" fill="#475569">Feijão carioca • Estoque completo nesta semana</text>
+</svg>

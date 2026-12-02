@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 920" width="1220" height="920">
+  <rect id="bg-ui-kit" x="0" y="0" width="1220" height="920" fill="#F4F6F9"/>
+  <g id="header-ui-kit">
+    <rect x="0" y="0" width="1220" height="76" fill="#102E42"/>
+    <text x="32" y="36" font-family="'Fraunces', Georgia, serif" font-size="21" font-weight="800" fill="#FFFFFF">EqSol UI Kit — Componentes, Variantes e Estados de Exceção</text>
+    <text x="32" y="58" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#E2E8F0">Alvos interativos padronizados em 44px • Separação cromática Doador (Terracota) × ONG (Azul Petróleo)</text>
+  </g>
+
+  <!-- 1. Paleta e Papéis -->
+  <g id="section-colors" transform="translate(24, 96)">
+    <rect x="0" y="0" width="1172" height="148" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="24" y="30" font-family="'Fraunces', Georgia, serif" font-size="15.5" font-weight="800" fill="#1E293B">Paleta e Semântica de Papéis</text>
+
+    <g id="swatch-primary" transform="translate(24, 46)">
+      <rect x="0" y="0" width="176" height="82" rx="10" fill="#1B4965"/>
+      <text x="14" y="30" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">ONG / Institucional</text>
+      <text x="14" y="52" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#EBF3F8">#1B4965</text>
+    </g>
+    <g id="swatch-donor-cta" transform="translate(214, 46)">
+      <rect x="0" y="0" width="176" height="82" rx="10" fill="#B83B1D"/>
+      <text x="14" y="30" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Ação do Doador</text>
+      <text x="14" y="52" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#FFF5F2">#B83B1D</text>
+    </g>
+    <g id="swatch-lack" transform="translate(404, 46)">
+      <rect x="0" y="0" width="176" height="82" rx="10" fill="#9E2A12"/>
+      <text x="14" y="30" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Status: Em falta</text>
+      <text x="14" y="52" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#FFF5F2">#9E2A12</text>
+    </g>
+    <g id="swatch-ok" transform="translate(594, 46)">
+      <rect x="0" y="0" width="176" height="82" rx="10" fill="#145A32"/>
+      <text x="14" y="30" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Status: Suficiente</text>
+      <text x="14" y="52" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#F2FAF6">#145A32</text>
+    </g>
+    <g id="swatch-excess" transform="translate(784, 46)">
+      <rect x="0" y="0" width="176" height="82" rx="10" fill="#334155"/>
+      <text x="14" y="30" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#FFFFFF">Status: Em excesso</text>
+      <text x="14" y="52" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#F1F5F9">#334155</text>
+    </g>
+    <g id="swatch-stale" transform="translate(974, 46)">
+      <rect x="0" y="0" width="174" height="82" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="2"/>
+      <text x="14" y="30" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#78350F">Aviso de Defasagem</text>
+      <text x="14" y="52" font-family="'JetBrains Mono', Consolas, monospace" font-size="12" font-weight="600" fill="#78350F">#78350F / #FFFBEB</text>
+    </g>
+  </g>
+
+  <!-- 2. Componentes Base e Variantes -->
+  <g id="section-components" transform="translate(24, 260)">
+    <rect x="0" y="0" width="1172" height="220" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="24" y="30" font-family="'Fraunces', Georgia, serif" font-size="15.5" font-weight="800" fill="#1E293B">Componentes e Variantes (Altura mínima padrão: 44px)</text>
+
+    <g id="component-status-badge" transform="translate(24, 48)">
+      <rect x="0" y="0" width="540" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+      <g id="variant-lack" transform="translate(16, 18)">
+        <rect x="0" y="0" width="116" height="32" rx="16" fill="#9E2A12"/>
+        <g id="icon-lack" transform="translate(12, 8)">
+      <path d="M8 2L15 14H1L8 2Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+      <path d="M8 6.5V10M8 12H8.01" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+        <text x="34" y="21" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Em falta</text>
+      </g>
+      <g id="variant-ok" transform="translate(146, 18)">
+        <rect x="0" y="0" width="124" height="32" rx="16" fill="#145A32"/>
+        <g id="icon-ok" transform="translate(12, 8)">
+      <circle cx="8" cy="8" r="6.5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+      <path d="M5.2 8.2L7.1 10.1L11 6.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+        <text x="34" y="21" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Suficiente</text>
+      </g>
+      <g id="variant-excess" transform="translate(284, 18)">
+        <rect x="0" y="0" width="132" height="32" rx="16" fill="#334155"/>
+        <g id="icon-excess" transform="translate(12, 8)">
+      <rect x="2" y="2" width="12" height="12" rx="3" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+      <path d="M5 8H11" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+        <text x="34" y="21" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Em excesso</text>
+      </g>
+      <g id="variant-stale" transform="translate(428, 18)">
+        <rect x="0" y="0" width="98" height="32" rx="16" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+        <g id="icon-clock" transform="translate(10, 8)">
+      <circle cx="8" cy="8" r="6.5" stroke="#78350F" stroke-width="1.8" fill="none"/>
+      <path d="M8 4.5V8.5L10.5 10" stroke="#78350F" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </g>
+        <text x="30" y="21" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#78350F">Há 12d</text>
+      </g>
+    </g>
+
+    <g id="component-button" transform="translate(584, 48)">
+      <rect x="0" y="0" width="564" height="68" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-dasharray="4 3"/>
+      <g id="variant-btn-ong" transform="translate(16, 12)">
+        <rect x="0" y="0" width="168" height="44" rx="10" fill="#1B4965"/>
+        <text x="24" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Ação ONG (44px)</text>
+      </g>
+      <g id="variant-btn-donor" transform="translate(198, 12)">
+        <rect x="0" y="0" width="172" height="44" rx="10" fill="#B83B1D"/>
+        <text x="22" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">Ação Doador (44px)</text>
+      </g>
+      <g id="variant-btn-secondary" transform="translate(384, 12)">
+        <rect x="0" y="0" width="164" height="44" rx="10" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.5"/>
+        <text x="24" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1B4965">Secundário (44px)</text>
+      </g>
+    </g>
+
+    <g id="component-logo" transform="translate(24, 132)">
+      <rect x="0" y="0" width="540" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <g id="brand-logo" transform="translate(18, 14)">
+      <rect x="0" y="0" width="44" height="44" rx="11" fill="#1B4965"/>
+      <path d="M22 9C19.5 9 17.5 10.8 17.5 13C17.5 16.5 22 19.8 22 19.8C22 19.8 26.5 16.5 26.5 13C26.5 10.8 24.5 9 22 9Z" fill="#EE6C4D"/>
+      <path d="M11 21H33M22 19V29M18 29H26" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <path d="M9 31C11.5 35.5 16.2 38 22 38C27.8 38 32.5 35.5 35 31" stroke="#EE6C4D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <text x="56" y="21" font-family="'Fraunces', Georgia, serif" font-size="20" font-weight="800" fill="#1B4965">EqSol</text>
+      <text x="56" y="38" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">Equilíbrio Solidário</text>
+    </g>
+      <text x="218" y="34" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">Marca Oficial EqSol</text>
+      <text x="218" y="52" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">Mãos em concha + Balança + Coração</text>
+    </g>
+
+    <g id="component-filter-pill" transform="translate(584, 132)">
+      <rect x="0" y="0" width="564" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <g id="variant-pill-active" transform="translate(16, 14)">
+        <rect x="0" y="0" width="120" height="44" rx="22" fill="#1B4965"/>
+        <text x="26" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Todas (6)</text>
+      </g>
+      <g id="variant-pill-default" transform="translate(148, 14)">
+        <rect x="0" y="0" width="120" height="44" rx="22" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+        <text x="28" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">Crianças</text>
+      </g>
+      <text x="288" y="41" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#334155">Pílulas de filtro com 44px de altura</text>
+    </g>
+  </g>
+
+  <!-- 3. Estados Alternativos / Exceção (Separados das telas principais!) -->
+  <g id="section-states" transform="translate(24, 496)">
+    <rect x="0" y="0" width="1172" height="400" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <text x="24" y="32" font-family="'Fraunces', Georgia, serif" font-size="15.5" font-weight="800" fill="#1E293B">Estados de Exceção e Feedback (Busca Vazia, PIX Expirado, Erro de Login e Alerta de Defasagem)</text>
+
+    <!-- Estado 1: Busca sem resultados -->
+    <g id="state-empty-search" transform="translate(24, 52)">
+      <rect x="0" y="0" width="364" height="156" rx="12" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="15" font-weight="800" fill="#1E293B">Nenhuma instituição encontrada</text>
+      <text x="20" y="58" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Não encontramos resultados para "Ração"</text>
+      <text x="20" y="76" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">no bairro selecionado.</text>
+      <g id="btn-reset-search" transform="translate(20, 96)">
+        <rect x="0" y="0" width="196" height="44" rx="10" fill="#1B4965"/>
+        <text x="24" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Limpar busca e filtros</text>
+      </g>
+    </g>
+
+    <!-- Estado 2: QR Code PIX Expirado -->
+    <g id="state-pix-expired" transform="translate(404, 52)">
+      <rect x="0" y="0" width="364" height="156" rx="12" fill="#FFF5F2" stroke="#F2A391" stroke-width="1.5"/>
+      <g id="badge-expired" transform="translate(20, 16)">
+        <rect x="0" y="0" width="148" height="28" rx="14" fill="#9E2A12"/>
+        <g id="icon-lack" transform="translate(10, 6)">
+      <path d="M8 2L15 14H1L8 2Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+      <path d="M8 6.5V10M8 12H8.01" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+        <text x="32" y="19" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Código expirado</text>
+      </g>
+      <text x="20" y="64" font-family="'Fraunces', Georgia, serif" font-size="15" font-weight="800" fill="#9E2A12">Validade do QR Code encerrada</text>
+      <text x="20" y="84" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">Gere um novo código para concluir a doação.</text>
+      <g id="btn-retry-qr" transform="translate(20, 98)">
+        <rect x="0" y="0" width="200" height="44" rx="10" fill="#B83B1D"/>
+        <text x="32" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Gerar novo QR Code</text>
+      </g>
+    </g>
+
+    <!-- Estado 3: Erro de Credenciais no Login -->
+    <g id="state-login-error" transform="translate(784, 52)">
+      <rect x="0" y="0" width="364" height="156" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="20" y="30" font-family="'Fraunces', Georgia, serif" font-size="15" font-weight="800" fill="#1E293B">Feedback de Credenciais Inválidas</text>
+      <g id="alert-invalid-login" transform="translate(20, 46)">
+        <rect x="0" y="0" width="324" height="54" rx="8" fill="#FFF5F2" stroke="#F2A391" stroke-width="1.5"/>
+        <g id="icon-lack" transform="translate(12, 18)">
+      <path d="M8 2L15 14H1L8 2Z" stroke="#9E2A12" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+      <path d="M8 6.5V10M8 12H8.01" stroke="#9E2A12" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+        <text x="36" y="24" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#9E2A12">E-mail ou senha não conferem.</text>
+        <text x="36" y="42" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="600" fill="#334155">Verifique os dados ou redefina sua senha.</text>
+      </g>
+    </g>
+
+    <!-- Estado 4: Banner de Painel Desatualizado (> 7 dias) -->
+    <g id="state-stale-banner" transform="translate(24, 224)">
+      <rect x="0" y="0" width="1124" height="68" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+      <rect x="0" y="0" width="6" height="68" rx="3" fill="#D97706"/>
+      <g id="icon-clock" transform="translate(22, 26)">
+      <circle cx="8" cy="8" r="6.5" stroke="#78350F" stroke-width="1.8" fill="none"/>
+      <path d="M8 4.5V8.5L10.5 10" stroke="#78350F" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </g>
+      <text x="48" y="28" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="800" fill="#78350F">Esta instituição atualizou a despensa pela última vez há 12 dias.</text>
+      <text x="48" y="48" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#78350F">Recomendamos ligar para (11) 3371-4050 antes de levar doações presenciais volumosas.</text>
+    </g>
+
+    <!-- Estado 5: Perfil em Modo de Edição -->
+    <g id="state-profile-editing" transform="translate(24, 306)">
+      <rect x="0" y="0" width="1124" height="72" rx="10" fill="#EBF3F8" stroke="#1B4965" stroke-width="1.5"/>
+      <text x="20" y="28" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="800" fill="#1B4965">Componente de Perfil em Modo de Edição Ativo:</text>
+      <text x="20" y="48" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Campos exibem borda azul de foco (#1B4965) e botões "Salvar alterações" + "Cancelar".</text>
+    </g>
+  </g>
+</svg>

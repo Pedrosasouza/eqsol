@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" width="360" height="100" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">EqSol — Equilíbrio Solidário</title>
+  <desc id="logoDesc">Mãos em concha sustentando uma balança estilizada coroada por um coração, simbolizando o equilíbrio entre o que se doa e o que a ONG precisa.</desc>
+  <g id="Emblema" transform="translate(8, 8)">
+    <rect x="0" y="0" width="84" height="84" rx="20" fill="#1B4965"/>
+    <circle cx="42" cy="38" r="28" fill="#245D80" opacity="0.55"/>
+    <path d="M42 15C38.5 15 35.5 17.6 35.5 21C35.5 26.2 42 31.2 42 31.2C42 31.2 48.5 26.2 48.5 21C48.5 17.6 45.5 15 42 15Z" fill="#EE6C4D"/>
+    <path d="M22 36H62" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M42 31V52" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M35 52H49" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>
+    <path d="M25 36L20 46H30L25 36Z" fill="#EBF3F8" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M59 36L54 46H64L59 36Z" fill="#EBF3F8" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M16 55C19.5 64.5 29.5 70 42 70C54.5 70 64.5 64.5 68 55" stroke="#EE6C4D" stroke-width="4" stroke-linecap="round"/>
+    <path d="M22 61C27 66.5 34 69.5 42 69.5C50 69.5 57 66.5 62 61" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+  </g>
+  <g id="Logotipo" transform="translate(108, 22)">
+    <text x="0" y="30" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="34" font-weight="800" fill="#1B4965" letter-spacing="-0.8">EqSol</text>
+    <circle cx="98" cy="20" r="4" fill="#B83B1D"/>
+    <text x="110" y="28" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#2B2D42">Equilíbrio Solidário</text>
+    <text x="0" y="54" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#525866">Doar o que a ONG precisa, quando ela precisa.</text>
+  </g>
+</svg>

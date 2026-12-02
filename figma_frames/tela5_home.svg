@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 800" width="1220" height="800">
+  <rect id="bg-home" x="0" y="0" width="1220" height="800" fill="#F4F6F9"/>
+  <g id="navbar-public">
+          <rect x="0" y="0" width="1220" height="72" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <g id="brand-logo" transform="translate(24, 14)">
+      <rect x="0" y="0" width="44" height="44" rx="11" fill="#1B4965"/>
+      <path d="M22 9C19.5 9 17.5 10.8 17.5 13C17.5 16.5 22 19.8 22 19.8C22 19.8 26.5 16.5 26.5 13C26.5 10.8 24.5 9 22 9Z" fill="#EE6C4D"/>
+      <path d="M11 21H33M22 19V29M18 29H26" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+      <path d="M9 31C11.5 35.5 16.2 38 22 38C27.8 38 32.5 35.5 35 31" stroke="#EE6C4D" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <text x="56" y="21" font-family="'Fraunces', Georgia, serif" font-size="20" font-weight="800" fill="#1B4965">EqSol</text>
+      <text x="56" y="38" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#334155">Equilíbrio Solidário</text>
+    </g>
+          <g id="nav-actions" transform="translate(888, 14)">
+            <g id="btn-area-ong">
+              <rect x="0" y="0" width="176" height="44" rx="10" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.5"/>
+              <text x="22" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1E293B">Sou gestor de ONG</text>
+            </g>
+            <g id="btn-login" transform="translate(188, 0)">
+              <rect x="0" y="0" width="120" height="44" rx="10" fill="#1B4965"/>
+              <text x="39" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Entrar</text>
+            </g>
+          </g>
+        </g>
+
+  <g id="hero-banner" transform="translate(24, 90)">
+    <rect x="0" y="0" width="1172" height="196" rx="18" fill="#102E42"/>
+    <text x="36" y="42" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#EBF3F8" letter-spacing="0.8">DOAÇÃO DIRETA E SEM DESPERDÍCIO</text>
+    <text x="36" y="80" font-family="'Fraunces', Georgia, serif" font-size="28" font-weight="800" fill="#FFFFFF">Doar o que a ONG precisa, quando ela precisa.</text>
+    <text x="36" y="110" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="500" fill="#E2E8F0">Consulte o que está faltando nas despensas comunitárias antes de sair de casa ou apoie via PIX.</text>
+
+    <g id="btn-hero-demandas" transform="translate(36, 132)">
+      <rect x="0" y="0" width="212" height="44" rx="10" fill="#B83B1D"/>
+      <text x="24" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Ver itens urgentes hoje</text>
+    </g>
+    <g id="btn-hero-como-funciona" transform="translate(260, 132)">
+      <rect x="0" y="0" width="184" height="44" rx="10" fill="#1B4965" stroke="#FFFFFF" stroke-width="1.5"/>
+      <text x="22" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Cadastrar minha ONG</text>
+    </g>
+
+    <g id="ilustracao-despensa" transform="translate(756, 18)">
+      <rect x="0" y="0" width="388" height="160" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="0" y1="56" x2="388" y2="56" stroke="#CBD5E1" stroke-width="2"/>
+      <line x1="0" y1="108" x2="388" y2="108" stroke="#CBD5E1" stroke-width="2"/>
+      <rect x="16" y="12" width="180" height="34" rx="8" fill="#FFF5F2" stroke="#9E2A12" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <g id="hero-ic-lack" transform="translate(26, 21)">
+      <path d="M8 2L15 14H1L8 2Z" stroke="#9E2A12" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+      <path d="M8 6.5V10M8 12H8.01" stroke="#9E2A12" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+      <text x="48" y="34" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#9E2A12">Em falta: Sabão e Leite</text>
+      <rect x="210" y="12" width="162" height="34" rx="8" fill="#B83B1D"/>
+      <text x="228" y="34" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">PIX ou Entrega direta</text>
+
+      <rect x="16" y="64" width="210" height="34" rx="8" fill="#F2FAF6" stroke="#145A32" stroke-width="1.5"/>
+      <g id="hero-ic-ok" transform="translate(26, 73)">
+      <circle cx="8" cy="8" r="6.5" stroke="#145A32" stroke-width="1.8" fill="none"/>
+      <path d="M5.2 8.2L7.1 10.1L11 6.2" stroke="#145A32" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+      <text x="48" y="86" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="800" fill="#145A32">Suficiente: Arroz 5kg</text>
+
+      <rect x="16" y="116" width="356" height="34" rx="8" fill="#F1F5F9" stroke="#334155" stroke-width="1.5"/>
+      <g id="hero-ic-exc" transform="translate(26, 125)">
+      <rect x="2" y="2" width="12" height="12" rx="3" stroke="#334155" stroke-width="1.8" fill="none"/>
+      <path d="M5 8H11" stroke="#334155" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+      <text x="48" y="138" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#334155">Em excesso: Feijão — priorize outros itens</text>
+    </g>
+  </g>
+
+  <g id="search-toolbar" transform="translate(24, 302)">
+    <rect x="0" y="0" width="1172" height="56" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <g id="input-search" transform="translate(12, 6)">
+      <rect x="0" y="0" width="600" height="44" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>
+      <text x="16" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#475569">Buscar por ONG, bairro ou item (ex.: Sabão, Leite, Fralda)...</text>
+    </g>
+    <g id="pill-all" transform="translate(628, 6)">
+      <rect x="0" y="0" width="118" height="44" rx="22" fill="#1B4965"/>
+      <text x="26" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">Todas (6)</text>
+    </g>
+    <g id="pill-children" transform="translate(756, 6)">
+      <rect x="0" y="0" width="118" height="44" rx="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="30" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">Crianças</text>
+    </g>
+    <g id="pill-elderly" transform="translate(884, 6)">
+      <rect x="0" y="0" width="110" height="44" rx="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="32" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">Idosos</text>
+    </g>
+    <g id="pill-food" transform="translate(1004, 6)">
+      <rect x="0" y="0" width="152" height="44" rx="22" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="32" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="700" fill="#334155">Alimentação</text>
+    </g>
+  </g>
+
+  <g id="grid-ongs">
+    <g id="card-girassol" transform="translate(24, 374)">
+          <rect x="0" y="0" width="376" height="186" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <rect x="0" y="0" width="376" height="5" rx="2.5" fill="#1B4965"/>
+          <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16.5" font-weight="800" fill="#1E293B">Lar Infantil Girassol</text>
+          <g id="tag-card-girassol" transform="translate(276, 16)">
+            <rect x="0" y="0" width="80" height="24" rx="6" fill="#EBF3F8"/>
+            <text x="10" y="16" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#102E42">Crianças</text>
+          </g>
+          <text x="20" y="55" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Rua das Acácias, 240 — Vila Mariana</text>
+          <g id="status-card-girassol" transform="translate(20, 68)">
+            <rect x="0" y="0" width="268" height="28" rx="14" fill="#9E2A12"/>
+            <g id="icon-card-girassol" transform="translate(10, 6)">
+      <path d="M8 2L15 14H1L8 2Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+      <path d="M8 6.5V10M8 12H8.01" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+            <text x="32" y="18" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">2 em falta: Sabão em pó, Leite</text>
+          </g>
+          <text x="20" y="125" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">Atualizado hoje, 09h30 • 1 item em excesso</text>
+          <line x1="20" y1="140" x2="356" y2="140" stroke="#CBD5E1"/>
+          <g id="open-card-girassol" transform="translate(20, 142)">
+            <rect x="0" y="0" width="336" height="40" rx="8" fill="none"/>
+            <text x="0" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1B4965">Ver lista da despensa</text>
+            <text x="320" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#1B4965">→</text>
+          </g>
+        </g><g id="card-sao-francisco" transform="translate(422, 374)">
+          <rect x="0" y="0" width="376" height="186" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <rect x="0" y="0" width="376" height="5" rx="2.5" fill="#1B4965"/>
+          <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16.5" font-weight="800" fill="#1E293B">Abrigo São Francisco</text>
+          <g id="tag-card-sao-francisco" transform="translate(276, 16)">
+            <rect x="0" y="0" width="80" height="24" rx="6" fill="#EBF3F8"/>
+            <text x="10" y="16" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#102E42">Idosos</text>
+          </g>
+          <text x="20" y="55" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Av. Dom Pedro I, 890 — Centro</text>
+          <g id="status-card-sao-francisco" transform="translate(20, 68)">
+            <rect x="0" y="0" width="268" height="28" rx="14" fill="#9E2A12"/>
+            <g id="icon-card-sao-francisco" transform="translate(10, 6)">
+      <path d="M8 2L15 14H1L8 2Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+      <path d="M8 6.5V10M8 12H8.01" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+            <text x="32" y="18" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">3 em falta: Fralda G, Óleo, Café</text>
+          </g>
+          <text x="20" y="125" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">Atualizado hoje, 08h15 • Sem excessos</text>
+          <line x1="20" y1="140" x2="356" y2="140" stroke="#CBD5E1"/>
+          <g id="open-card-sao-francisco" transform="translate(20, 142)">
+            <rect x="0" y="0" width="336" height="40" rx="8" fill="none"/>
+            <text x="0" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1B4965">Ver lista da despensa</text>
+            <text x="320" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#1B4965">→</text>
+          </g>
+        </g><g id="card-esperanca" transform="translate(820, 374)">
+          <rect x="0" y="0" width="376" height="186" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <rect x="0" y="0" width="376" height="5" rx="2.5" fill="#1B4965"/>
+          <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16.5" font-weight="800" fill="#1E293B">Casa de Apoio Esperança</text>
+          <g id="tag-card-esperanca" transform="translate(276, 16)">
+            <rect x="0" y="0" width="80" height="24" rx="6" fill="#EBF3F8"/>
+            <text x="10" y="16" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#102E42">Acolhimento</text>
+          </g>
+          <text x="20" y="55" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Rua Sete de Setembro, 112 — Bela Vista</text>
+          <g id="status-card-esperanca" transform="translate(20, 68)">
+            <rect x="0" y="0" width="268" height="28" rx="14" fill="#9E2A12"/>
+            <g id="icon-card-esperanca" transform="translate(10, 6)">
+      <path d="M8 2L15 14H1L8 2Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+      <path d="M8 6.5V10M8 12H8.01" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+            <text x="32" y="18" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">1 em falta: Kits de higiene bucal</text>
+          </g>
+          <text x="20" y="125" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">Atualizado ontem, 18h10 • Agasalhos em excesso</text>
+          <line x1="20" y1="140" x2="356" y2="140" stroke="#CBD5E1"/>
+          <g id="open-card-esperanca" transform="translate(20, 142)">
+            <rect x="0" y="0" width="336" height="40" rx="8" fill="none"/>
+            <text x="0" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1B4965">Ver lista da despensa</text>
+            <text x="320" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#1B4965">→</text>
+          </g>
+        </g><g id="card-maos-unidas" transform="translate(24, 578)">
+          <rect x="0" y="0" width="376" height="186" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <rect x="0" y="0" width="376" height="5" rx="2.5" fill="#1B4965"/>
+          <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16.5" font-weight="800" fill="#1E293B">Cozinha Comunitária São José</text>
+          <g id="tag-card-maos-unidas" transform="translate(276, 16)">
+            <rect x="0" y="0" width="80" height="24" rx="6" fill="#EBF3F8"/>
+            <text x="10" y="16" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#102E42">Alimentação</text>
+          </g>
+          <text x="20" y="55" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Rua XV de Novembro, 1520 — Jd. São Carlos</text>
+          <g id="status-card-maos-unidas" transform="translate(20, 68)">
+            <rect x="0" y="0" width="268" height="28" rx="14" fill="#9E2A12"/>
+            <g id="icon-card-maos-unidas" transform="translate(10, 6)">
+      <path d="M8 2L15 14H1L8 2Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+      <path d="M8 6.5V10M8 12H8.01" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+            <text x="32" y="18" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">2 em falta: Leite UHT, Molho</text>
+          </g>
+          <text x="20" y="125" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">Atualizado hoje, 07h45 • Fubá em excesso</text>
+          <line x1="20" y1="140" x2="356" y2="140" stroke="#CBD5E1"/>
+          <g id="open-card-maos-unidas" transform="translate(20, 142)">
+            <rect x="0" y="0" width="336" height="40" rx="8" fill="none"/>
+            <text x="0" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1B4965">Ver lista da despensa</text>
+            <text x="320" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#1B4965">→</text>
+          </g>
+        </g><g id="card-creche-luz" transform="translate(422, 578)">
+          <rect x="0" y="0" width="376" height="186" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <rect x="0" y="0" width="376" height="5" rx="2.5" fill="#D97706"/>
+          <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16.5" font-weight="800" fill="#1E293B">Creche Comunitária Luz</text>
+          <g id="tag-card-creche-luz" transform="translate(276, 16)">
+            <rect x="0" y="0" width="80" height="24" rx="6" fill="#EBF3F8"/>
+            <text x="10" y="16" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#102E42">Crianças</text>
+          </g>
+          <text x="20" y="55" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Rua das Palmeiras, 65 — Santa Felícia</text>
+          <g id="status-card-creche-luz" transform="translate(20, 68)">
+            <rect x="0" y="0" width="268" height="28" rx="14" fill="#9E2A12"/>
+            <g id="icon-card-creche-luz" transform="translate(10, 6)">
+      <path d="M8 2L15 14H1L8 2Z" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" fill="none"/>
+      <path d="M8 6.5V10M8 12H8.01" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+            <text x="32" y="18" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">1 em falta: Fralda infantil M</text>
+          </g>
+          <g id="time-card-creche-luz" transform="translate(20, 108)">
+            <rect x="0" y="0" width="168" height="26" rx="13" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+            <g id="clock-card-creche-luz" transform="translate(8, 5)">
+      <circle cx="8" cy="8" r="6.5" stroke="#78350F" stroke-width="1.8" fill="none"/>
+      <path d="M8 4.5V8.5L10.5 10" stroke="#78350F" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+    </g>
+            <text x="28" y="17" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#78350F">Atualizado há 12 dias</text>
+          </g>
+          <line x1="20" y1="140" x2="356" y2="140" stroke="#CBD5E1"/>
+          <g id="open-card-creche-luz" transform="translate(20, 142)">
+            <rect x="0" y="0" width="336" height="40" rx="8" fill="none"/>
+            <text x="0" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1B4965">Ver lista da despensa</text>
+            <text x="320" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#1B4965">→</text>
+          </g>
+        </g><g id="card-vila-nova" transform="translate(820, 578)">
+          <rect x="0" y="0" width="376" height="186" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <rect x="0" y="0" width="376" height="5" rx="2.5" fill="#145A32"/>
+          <text x="20" y="34" font-family="'Fraunces', Georgia, serif" font-size="16.5" font-weight="800" fill="#1E293B">Associação Bairro Solidário</text>
+          <g id="tag-card-vila-nova" transform="translate(276, 16)">
+            <rect x="0" y="0" width="80" height="24" rx="6" fill="#EBF3F8"/>
+            <text x="10" y="16" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#102E42">Alimentação</text>
+          </g>
+          <text x="20" y="55" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#334155">Travessa da Paz, 44 — Vila Nova</text>
+          <g id="status-card-vila-nova" transform="translate(20, 68)">
+            <rect x="0" y="0" width="268" height="28" rx="14" fill="#145A32"/>
+            <g id="icon-card-vila-nova" transform="translate(10, 6)">
+      <circle cx="8" cy="8" r="6.5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+      <path d="M5.2 8.2L7.1 10.1L11 6.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+            <text x="32" y="18" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">Despensa abastecida hoje</text>
+          </g>
+          <text x="20" y="125" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12" font-weight="600" fill="#475569">Atualizado hoje, 10h20 • Arroz e Feijão suficientes</text>
+          <line x1="20" y1="140" x2="356" y2="140" stroke="#CBD5E1"/>
+          <g id="open-card-vila-nova" transform="translate(20, 142)">
+            <rect x="0" y="0" width="336" height="40" rx="8" fill="none"/>
+            <text x="0" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1B4965">Ver lista da despensa</text>
+            <text x="320" y="25" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15" font-weight="800" fill="#1B4965">→</text>
+          </g>
+        </g>
+  </g>
+</svg>

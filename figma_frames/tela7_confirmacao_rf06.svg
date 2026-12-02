@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 720" width="1220" height="720">
+  <rect id="bg-confirmation" x="0" y="0" width="1220" height="720" fill="#F4F6F9"/>
+  <g id="navbar-interna">
+          <rect x="0" y="0" width="1220" height="72" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <g id="btn-voltar" transform="translate(24, 14)">
+            <rect x="0" y="0" width="148" height="44" rx="10" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.5"/>
+            <text x="20" y="27" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="700" fill="#1B4965">← Voltar à ONG</text>
+          </g>
+          <text x="192" y="35" font-family="'Fraunces', Georgia, serif" font-size="18.5" font-weight="800" fill="#1B4965">Registro de Contribuição</text>
+          <text x="192" y="54" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13" font-weight="600" fill="#334155">Lar Infantil Girassol • Vila Mariana</text>
+        </g>
+
+  <g id="card-receipt" transform="translate(250, 104)">
+    <rect x="0" y="0" width="720" height="548" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="0" y="0" width="720" height="8" rx="4" fill="#145A32"/>
+
+    <g id="badge-aviso-enviado" transform="translate(36, 32)">
+      <rect x="0" y="0" width="218" height="32" rx="16" fill="#145A32"/>
+      <g id="conf-ic-ok" transform="translate(12, 8)">
+      <circle cx="8" cy="8" r="6.5" stroke="#FFFFFF" stroke-width="1.8" fill="none"/>
+      <path d="M5.2 8.2L7.1 10.1L11 6.2" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+      <text x="36" y="21" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="700" fill="#FFFFFF">Aviso de doação enviado</text>
+    </g>
+    <text x="510" y="53" font-family="'JetBrains Mono', Consolas, monospace" font-size="13" font-weight="700" fill="#334155">Protocolo #EQ-2026-8492</text>
+
+    <text x="36" y="102" font-family="'Fraunces', Georgia, serif" font-size="25" font-weight="800" fill="#1B4965">Obrigado pela sua contribuição, Lucas!</text>
+    <text x="36" y="130" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="600" fill="#334155">Registramos o seu aviso de apoio para o item abaixo na fila de conferência da instituição.</text>
+
+    <g id="box-resumo" transform="translate(36, 156)">
+      <rect x="0" y="0" width="648" height="172" rx="12" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+      <text x="24" y="34" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">INSTITUIÇÃO BENEFICIADA</text>
+      <text x="24" y="56" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15.5" font-weight="800" fill="#1E293B">Lar Infantil Girassol</text>
+
+      <text x="348" y="34" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">INSUMO VINCULADO</text>
+      <text x="348" y="56" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15.5" font-weight="800" fill="#1B4965">Sabão em pó (pacote 1kg)</text>
+
+      <line x1="24" y1="82" x2="624" y2="82" stroke="#CBD5E1"/>
+
+      <text x="24" y="112" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">MODALIDADE INFORMADA</text>
+      <text x="24" y="134" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#1E293B">PIX Vinculado • R$ 20,00</text>
+
+      <text x="348" y="112" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" fill="#475569">ENDEREÇO E ATENDIMENTO</text>
+      <text x="348" y="134" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="600" fill="#334155">Rua das Acácias, 240 • Seg a Sáb, 8h às 17h</text>
+    </g>
+
+    <g id="box-proximo-passo" transform="translate(36, 350)">
+      <rect x="0" y="0" width="648" height="82" rx="10" fill="#F2FAF6" stroke="#86EFAC" stroke-width="1.5"/>
+      <text x="20" y="28" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="13.5" font-weight="800" fill="#145A32">Como funciona a confirmação pela ONG:</text>
+      <text x="20" y="48" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">A coordenação confere o recebimento bancário e registra a compra do insumo.</text>
+      <text x="20" y="66" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="12.5" font-weight="600" fill="#1E293B">Quando isso acontecer, o status no seu perfil mudará para "Aplicado na despensa".</text>
+    </g>
+
+    <g id="actions-confirmation" transform="translate(36, 460)">
+      <g id="btn-voltar-pagina-ong" transform="translate(0, 0)">
+        <rect x="0" y="0" width="268" height="48" rx="10" fill="#FFFFFF" stroke="#1B4965" stroke-width="1.5"/>
+        <text x="36" y="30" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#1B4965">← Voltar à página da ONG</text>
+      </g>
+      <g id="btn-ver-historico" transform="translate(284, 0)">
+        <rect x="0" y="0" width="364" height="48" rx="10" fill="#1B4965"/>
+        <text x="64" y="30" font-family="'Plus Jakarta Sans', 'Segoe UI', sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Acompanhar no meu histórico →</text>
+      </g>
+    </g>
+  </g>
+</svg>
