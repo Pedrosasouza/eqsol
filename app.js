@@ -334,7 +334,7 @@ function renderLogin(forcedRole) {
     <main>
       ${InternalHeader('index.html', 'Início')}
       <section class="center-wrap">
-        <form class="panel login-card" onsubmit="handleLoginSubmit(event, '${role}')">
+        <form class="panel login-card" novalidate onsubmit="handleLoginSubmit(event, '${role}')">
           ${Brand()}
           <h1>${isOrg ? 'Acesse sua conta' : 'Entrar como doador'}</h1>
           <p>${isOrg ? 'Escolha seu perfil de acesso para continuar:' : 'Acompanhe o destino das suas doações presenciais e via PIX:'}</p>
@@ -350,14 +350,16 @@ function renderLogin(forcedRole) {
 
           <label class="field">
             <span>${isOrg ? 'E-mail' : 'Seu e-mail cadastrado'}</span>
-            <input class="input" type="email" value="${isOrg ? 'contato@largirassol.org.br' : 'lucas.mendes@usp.br'}" required />
+            <input id="login-email" class="input" type="email" placeholder="${isOrg ? 'contato@largirassol.org.br' : 'lucas.mendes@usp.br'}" value="${isOrg ? 'contato@largirassol.org.br' : 'lucas.mendes@usp.br'}" oninput="validateAuthField(this, 'email')" required />
+            <small id="login-email-hint" class="input-hint ok">✓ E-mail válido</small>
           </label>
 
           <div class="password-label">
             <span>Senha</span>
             <a href="#" onclick="showToast('Link de recuperação enviado ao e-mail cadastrado.')">Esqueci a senha</a>
           </div>
-          <input class="input" type="password" value="eqsol2026demo" required />
+          <input id="login-password" class="input" type="password" placeholder="Digite sua senha" value="eqsol2026demo" oninput="validateAuthField(this, 'password')" required />
+          <small id="login-password-hint" class="input-hint ok" style="margin-top:-14px;margin-bottom:14px;">✓ Senha preenchida</small>
 
           ${!isOrg ? `
             <label class="check" style="margin-bottom: 20px;">
@@ -381,23 +383,24 @@ function renderLogin(forcedRole) {
 function renderRegister(kind) {
   const isDonor = kind === 'donor';
   const donorFields = [
-    ['Nome completo', 'Lucas Mendes', false, 'text'],
-    ['CPF (protegido no perfil)', '384.290.518-00', true, 'text'],
-    ['E-mail para acompanhamento', 'lucas.mendes@usp.br', false, 'email'],
-    ['Bairro ou região próxima', 'Vila Mariana — SP', false, 'text'],
-    ['Crie uma senha (mín. 8 caracteres)', '••••••••••', false, 'password'],
-    ['Confirme a senha', '••••••••••', false, 'password']
+    ['Nome completo', 'Lucas Mendes', false, 'text', 'reg-name'],
+    ['CPF (protegido no perfil)', '384.290.518-00', true, 'text', 'reg-cpf'],
+    ['E-mail para acompanhamento', 'lucas.mendes@usp.br', false, 'email', 'reg-email'],
+    ['Bairro ou região próxima', 'Vila Mariana — SP', false, 'text', 'reg-region'],
+    ['Crie uma senha (mín. 8 caracteres)', 'eqsol2026demo', false, 'password', 'reg-password'],
+    ['Confirme a senha', 'eqsol2026demo', false, 'password', 'reg-password-confirm']
   ];
 
   const orgFields = [
-    ['Nome da instituição', 'Centro Comunitário Santa Clara', false, 'text'],
-    ['CNPJ ativo', '48.920.114/0001-32', true, 'text'],
-    ['Área de atuação principal', 'Alimentação e Despensa', false, 'select'],
-    ['Responsável pela despensa', 'Helena Oliveira (Coordenadora)', false, 'text'],
-    ['Endereço para entregas presenciais', 'Rua Domingos de Morais, 810 — Vila Mariana', false, 'text'],
-    ['Horário de portaria', 'Seg a Sex, 08h30 às 17h30', false, 'text'],
-    ['Chave PIX institucional (vinculada ao CNPJ)', 'santaclara@eqsol.org.br', true, 'text'],
-    ['Senha de acesso ao painel', '••••••••••••', false, 'password']
+    ['Nome da instituição', 'Centro Comunitário Santa Clara', false, 'text', 'reg-org-name'],
+    ['CNPJ ativo', '48.920.114/0001-32', true, 'text', 'reg-org-cnpj'],
+    ['Área de atuação principal', 'Alimentação e Despensa', false, 'select', 'reg-org-area'],
+    ['Responsável pela despensa', 'Helena Oliveira (Coordenadora)', false, 'text', 'reg-org-owner'],
+    ['Endereço para entregas presenciais', 'Rua Domingos de Morais, 810 — Vila Mariana', false, 'text', 'reg-org-addr'],
+    ['Horário de portaria', 'Seg a Sex, 08h30 às 17h30', false, 'text', 'reg-org-hours'],
+    ['Chave PIX institucional (vinculada ao CNPJ)', 'santaclara@eqsol.org.br', true, 'text', 'reg-org-pix'],
+    ['E-mail institucional de login', 'contato@santaclara.org.br', false, 'email', 'reg-email'],
+    ['Senha de acesso ao painel (mín. 8 caracteres)', 'eqsol2026demo', false, 'password', 'reg-password']
   ];
 
   const fields = isDonor ? donorFields : orgFields;
@@ -412,7 +415,7 @@ function renderRegister(kind) {
       )}
 
       <div class="register-layout page-pad">
-        <form class="panel register-form" onsubmit="handleRegisterSubmit(event, '${kind}')">
+        <form class="panel register-form" novalidate onsubmit="handleRegisterSubmit(event, '${kind}')">
           <h1>${isDonor ? 'Crie seu cadastro' : 'Cadastre sua instituição'}</h1>
           <p>${isDonor ? 'Selecione como deseja participar e preencha seus dados básicos:' : 'Publique as necessidades da sua despensa e receba doações sem desperdício:'}</p>
 
@@ -426,18 +429,21 @@ function renderRegister(kind) {
           </div>
 
           <div class="form-grid">
-            ${fields.map(([label, val, mono, type]) => `
+            ${fields.map(([label, val, mono, type, id]) => `
               <label class="field">
                 <span>${label}</span>
                 ${type === 'select' ? `
-                  <select>
+                  <select id="${id}">
                     <option selected>Alimentação e Despensa</option>
                     <option>Crianças e Creches</option>
                     <option>Acolhimento e Abrigo de Idosos</option>
                     <option>Higiene e Saúde</option>
                   </select>
                 ` : `
-                  <input class="${mono ? 'mono' : ''}" type="${type}" value="${val}" required />
+                  <input id="${id}" class="${mono ? 'mono' : ''}" type="${type}" value="${val}" ${type === 'email' ? `oninput="validateAuthField(this, 'email')"` : (id === 'reg-password' ? `oninput="validateAuthField(this, 'register-password')"` : (id === 'reg-password-confirm' ? `oninput="validateAuthField(this, 'password-confirm')"` : ''))} required />
+                  ${type === 'email' ? `<small id="${id}-hint" class="input-hint ok">✓ E-mail válido</small>` : ''}
+                  ${id === 'reg-password' ? `<small id="${id}-hint" class="input-hint ok">✓ Senha preenchida (mín. 8 caracteres)</small>` : ''}
+                  ${id === 'reg-password-confirm' ? `<small id="${id}-hint" class="input-hint ok">✓ Senhas conferem</small>` : ''}
                 `}
               </label>
             `).join('')}
@@ -1022,8 +1028,73 @@ window.handleLoginRoleChange = function(role) {
   }
 };
 
+window.validateAuthField = function(inputEl, mode) {
+  if (!inputEl) return false;
+  const val = (inputEl.value || '').trim();
+  const hintEl = document.getElementById(`${inputEl.id}-hint`);
+  let valid = true;
+  let msg = '';
+
+  if (mode === 'email') {
+    if (!val) {
+      valid = false;
+      msg = '⚠ Digite um e-mail para continuar.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+      valid = false;
+      msg = '⚠ E-mail inválido (ex.: nome@dominio.com).';
+    } else {
+      msg = '✓ E-mail válido';
+    }
+  } else if (mode === 'password') {
+    if (!val) {
+      valid = false;
+      msg = '⚠ A senha deve estar preenchida.';
+    } else {
+      msg = '✓ Senha preenchida';
+    }
+  } else if (mode === 'register-password') {
+    if (!val) {
+      valid = false;
+      msg = '⚠ Crie uma senha para continuar.';
+    } else if (val.length < 8) {
+      valid = false;
+      msg = '⚠ A senha precisa ter no mínimo 8 caracteres.';
+    } else {
+      msg = '✓ Senha preenchida (mín. 8 caracteres)';
+    }
+    const confirmEl = document.getElementById('reg-password-confirm');
+    if (confirmEl) validateAuthField(confirmEl, 'password-confirm');
+  } else if (mode === 'password-confirm') {
+    const passEl = document.getElementById('reg-password');
+    const passVal = passEl ? (passEl.value || '').trim() : '';
+    if (!val) {
+      valid = false;
+      msg = '⚠ Confirme sua senha.';
+    } else if (val !== passVal) {
+      valid = false;
+      msg = '⚠ As senhas não coincidem.';
+    } else {
+      msg = '✓ Senhas conferem';
+    }
+  }
+
+  inputEl.classList.toggle('input-error', !valid);
+  if (hintEl) {
+    hintEl.textContent = msg;
+    hintEl.classList.remove('ok', 'error');
+    hintEl.classList.add(valid ? 'ok' : 'error');
+  }
+  return valid;
+};
+
 window.handleLoginSubmit = function(e, role) {
   e.preventDefault();
+  const emailOk = validateAuthField(document.getElementById('login-email'), 'email');
+  const passOk = validateAuthField(document.getElementById('login-password'), 'password');
+  if (!emailOk || !passOk) {
+    showToast('Preencha um e-mail válido e a senha para entrar.');
+    return;
+  }
   if (role === 'donor') {
     window.location.href = 'perfil.html';
   } else {
@@ -1033,6 +1104,15 @@ window.handleLoginSubmit = function(e, role) {
 
 window.handleRegisterSubmit = function(e, kind) {
   e.preventDefault();
+  const emailOk = validateAuthField(document.getElementById('reg-email'), 'email');
+  const passOk = validateAuthField(document.getElementById('reg-password'), 'register-password');
+  const confirmEl = document.getElementById('reg-password-confirm');
+  const confirmOk = confirmEl ? validateAuthField(confirmEl, 'password-confirm') : true;
+
+  if (!emailOk || !passOk || !confirmOk) {
+    showToast('Verifique o e-mail e a senha antes de concluir o cadastro.');
+    return;
+  }
   if (kind === 'donor') {
     window.location.href = 'perfil.html';
   } else {
