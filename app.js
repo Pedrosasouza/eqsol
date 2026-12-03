@@ -325,7 +325,7 @@ function renderHome() {
                 ${StatusBadge(org.tone === 'ok' ? 'ok' : (org.tone === 'warning' ? 'warning' : 'lack'), org.status)}
                 <small>${org.note}</small>
                 <a class="card-link" href="${org.name === 'Lar Infantil Girassol' ? 'painel-doador.html' : `painel-doador.html?org=${encodeURIComponent(org.name)}`}">
-                  ${org.name === 'Lar Infantil Girassol' ? 'Ver lista da despensa' : 'Ver despensa (demonstração)'} <b>→</b>
+                  Ver lista da despensa <b>→</b>
                 </a>
               </article>
             `).join('')}
@@ -569,7 +569,7 @@ function renderOrgPublic() {
         'index.html',
         'Ver ONGs',
         selectedOrg ? selectedOrg.name : 'Lar Infantil Girassol',
-        `${selectedOrg ? selectedOrg.address : 'Rua das Acácias, 240 - Vila Mariana'} • Recebimento presencial: Seg a Sáb, 08h às 17h${isDemoOtherOrg ? ' • (Lista demonstrativa)' : ''}`,
+        `${selectedOrg ? selectedOrg.address : 'Rua das Acácias, 240 - Vila Mariana'} • Recebimento presencial: Seg a Sáb, 08h às 17h`,
         appState.fromOrgPanel
           ? `<a class="btn btn-primary" href="painel-ong.html" onclick="handleReturnToOrgPanel()">← Voltar ao painel da ONG</a>`
           : ''
