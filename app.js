@@ -1,5 +1,5 @@
 /**
- * EqSol — Equilíbrio Solidário
+ * EqSol - Equilíbrio Solidário
  * Protótipo de Alta Fidelidade (HTML/CSS/JS)
  * 100% espelhado nas telas do Figma (Untitled.pdf) e componentes React
  */
@@ -95,7 +95,7 @@ const DEFAULT_STATE = {
   ],
   histories: [
     {
-      title: 'Sabão em pó (pacote 1kg) — PIX (R$ 20,00)',
+      title: 'Sabão em pó (pacote 1kg) - PIX (R$ 20,00)',
       place: 'Lar Infantil Girassol • Hoje, 14h20',
       protocol: '#EQ-2026-8492',
       status: 'Em conferência pela ONG',
@@ -103,7 +103,7 @@ const DEFAULT_STATE = {
       tone: 'warning'
     },
     {
-      title: 'Leite em pó integral (400g) — PIX (R$ 20,00)',
+      title: 'Leite em pó integral (400g) - PIX (R$ 20,00)',
       place: 'Lar Infantil Girassol • 02/11/2026',
       protocol: '#EQ-2026-7910',
       status: 'Aplicado na despensa',
@@ -111,7 +111,7 @@ const DEFAULT_STATE = {
       tone: 'ok'
     },
     {
-      title: 'Cobertores térmicos — Entrega presencial (2 un.)',
+      title: 'Cobertores térmicos - Entrega presencial (2 un.)',
       place: 'Abrigo São Francisco • 25/10/2026',
       protocol: '#EQ-2026-7402',
       status: 'Recebido na portaria',
@@ -119,7 +119,7 @@ const DEFAULT_STATE = {
       tone: 'ok'
     },
     {
-      title: 'Kits de higiene bucal — Entrega presencial (5 kits)',
+      title: 'Kits de higiene bucal - Entrega presencial (5 kits)',
       place: 'Casa de Apoio Esperança • 14/10/2026',
       protocol: '#EQ-2026-6815',
       status: 'Recebido na portaria',
@@ -131,7 +131,7 @@ const DEFAULT_STATE = {
     {
       name: 'Lar Infantil Girassol',
       tag: 'Crianças',
-      address: 'Rua das Acácias, 240 — Vila Mariana',
+      address: 'Rua das Acácias, 240 - Vila Mariana',
       status: '2 em falta: Sabão em pó, Leite',
       note: 'Atualizado hoje, 09h30 • 1 item em excesso',
       tone: 'lack'
@@ -139,7 +139,7 @@ const DEFAULT_STATE = {
     {
       name: 'Abrigo São Francisco',
       tag: 'Idosos',
-      address: 'Av. Dom Pedro I, 890 — Centro',
+      address: 'Av. Dom Pedro I, 890 - Centro',
       status: '3 em falta: Fralda G, Óleo, Café',
       note: 'Atualizado hoje, 08h15 • Sem excessos',
       tone: 'lack'
@@ -147,7 +147,7 @@ const DEFAULT_STATE = {
     {
       name: 'Casa de Apoio Esperança',
       tag: 'Acolhimento',
-      address: 'Rua Sete de Setembro, 112 — Bela Vista',
+      address: 'Rua Sete de Setembro, 112 - Bela Vista',
       status: '1 em falta: Kits de higiene bucal',
       note: 'Atualizado ontem, 18h10 • Agasalhos em excesso',
       tone: 'lack'
@@ -155,7 +155,7 @@ const DEFAULT_STATE = {
     {
       name: 'Cozinha Comunitária São José',
       tag: 'Alimentação',
-      address: 'Rua XV de Novembro, 1520 — Jd. São Carlos',
+      address: 'Rua XV de Novembro, 1520 - Jd. São Carlos',
       status: '2 em falta: Leite UHT, Molho',
       note: 'Atualizado hoje, 07h45 • Fubá em excesso',
       tone: 'lack'
@@ -163,7 +163,7 @@ const DEFAULT_STATE = {
     {
       name: 'Creche Comunitária Luz',
       tag: 'Crianças',
-      address: 'Rua das Palmeiras, 65 — Santa Felícia',
+      address: 'Rua das Palmeiras, 65 - Santa Felícia',
       status: '1 em falta: Fralda infantil M',
       note: 'Atualizado há 12 dias',
       tone: 'warning'
@@ -171,7 +171,7 @@ const DEFAULT_STATE = {
     {
       name: 'Associação Bairro Solidário',
       tag: 'Alimentação',
-      address: 'Travessa da Paz, 44 — Vila Nova',
+      address: 'Travessa da Paz, 44 - Vila Nova',
       status: 'Despensa abastecida hoje',
       note: 'Atualizado hoje, 10h20 • Arroz e Feijão suficientes',
       tone: 'ok'
@@ -396,7 +396,7 @@ function renderRegister(kind) {
     ['Nome completo', 'Lucas Mendes', false, 'text', 'reg-name'],
     ['CPF (protegido no perfil)', '384.290.518-00', true, 'text', 'reg-cpf'],
     ['E-mail para acompanhamento', 'lucas.mendes@usp.br', false, 'email', 'reg-email'],
-    ['Bairro ou região próxima', 'Vila Mariana — SP', false, 'text', 'reg-region'],
+    ['Bairro ou região próxima', 'Vila Mariana - SP', false, 'text', 'reg-region'],
     ['Crie uma senha (mín. 8 caracteres)', 'eqsol2026demo', false, 'password', 'reg-password'],
     ['Confirme a senha', 'eqsol2026demo', false, 'password', 'reg-password-confirm']
   ];
@@ -406,7 +406,7 @@ function renderRegister(kind) {
     ['CNPJ ativo', '48.920.114/0001-32', true, 'text', 'reg-org-cnpj'],
     ['Área de atuação principal', 'Alimentação e Despensa', false, 'select', 'reg-org-area'],
     ['Responsável pela despensa', 'Helena Oliveira (Coordenadora)', false, 'text', 'reg-org-owner'],
-    ['Endereço para entregas presenciais', 'Rua Domingos de Morais, 810 — Vila Mariana', false, 'text', 'reg-org-addr'],
+    ['Endereço para entregas presenciais', 'Rua Domingos de Morais, 810 - Vila Mariana', false, 'text', 'reg-org-addr'],
     ['Horário de portaria', 'Seg a Sex, 08h30 às 17h30', false, 'text', 'reg-org-hours'],
     ['Chave PIX institucional (vinculada ao CNPJ)', 'santaclara@eqsol.org.br', true, 'text', 'reg-org-pix'],
     ['E-mail institucional de login', 'contato@santaclara.org.br', false, 'email', 'reg-email'],
@@ -539,7 +539,7 @@ function renderOrgPublic() {
         'index.html',
         'Ver ONGs',
         selectedOrg ? selectedOrg.name : 'Lar Infantil Girassol',
-        `${selectedOrg ? selectedOrg.address : 'Rua das Acácias, 240 — Vila Mariana'} • Recebimento presencial: Seg a Sáb, 08h às 17h${isDemoOtherOrg ? ' • (Lista demonstrativa)' : ''}`,
+        `${selectedOrg ? selectedOrg.address : 'Rua das Acácias, 240 - Vila Mariana'} • Recebimento presencial: Seg a Sáb, 08h às 17h${isDemoOtherOrg ? ' • (Lista demonstrativa)' : ''}`,
         appState.fromOrgPanel
           ? `<a class="btn btn-primary" href="painel-ong.html" onclick="handleReturnToOrgPanel()">← Voltar ao painel da ONG</a>`
           : ''
@@ -608,7 +608,7 @@ function renderOrgPublic() {
             <p>Ao confirmar, a instituição será avisada de que você levará este item presencialmente para a fila de recebimentos.</p>
             <div class="modal-summary">
               <strong>${pendingItem}</strong>
-              <span>Lar Infantil Girassol • Rua das Acácias, 240 — Vila Mariana</span>
+              <span>Lar Infantil Girassol • Rua das Acácias, 240 - Vila Mariana</span>
               <span>Recebimento presencial: Seg a Sáb, 08h às 17h</span>
             </div>
             <div class="modal-actions">
@@ -728,7 +728,7 @@ function renderPix() {
             <code>00020126580014BR.GOV.BCB.PIX0136lar.girassol@eqsol.org.br</code>
 
             <button type="button" class="btn btn-accent full" onclick="handleConfirmPixNotify('${selectedItemName.replace(/'/g, "\\'")}', '${displayAmount.replace(/'/g, "\\'")}')">
-              Já fiz o PIX — avisar a ONG →
+              Já fiz o PIX - avisar a ONG →
             </button>
           `}
         </section>
@@ -807,7 +807,7 @@ function renderAdmin() {
       <header class="internal-header">
         <a class="btn btn-outline" href="painel-doador.html" onclick="handleGoToPublicFromOrg()">← Página pública</a>
         <div class="header-copy">
-          <strong>Gestão da Despensa — Lar Infantil Girassol</strong>
+          <strong>Gestão da Despensa - Lar Infantil Girassol</strong>
         </div>
         <div class="header-actions">
           <a class="btn btn-primary" href="recebimentos-ong.html">Recebimentos (${pendingReceiptsCount})</a>
@@ -942,7 +942,7 @@ function renderReceipts() {
       ${InternalHeader(
         'painel-ong.html',
         'Despensa',
-        'Recebimentos da Despensa — Lar Infantil Girassol',
+        'Recebimentos da Despensa - Lar Infantil Girassol',
         'Confirme entregas presenciais ou compras feitas com PIX recebido'
       )}
 
@@ -1041,7 +1041,7 @@ function renderProfile() {
           </div>
           <div class="donor-info">
             <small>REGIÃO DE PREFERÊNCIA</small>
-            <strong>Vila Mariana / Centro — São Paulo</strong>
+            <strong>Vila Mariana / Centro - São Paulo</strong>
           </div>
           <div class="donor-info highlight">
             <small>CONTRIBUIÇÕES REGISTRADAS</small>
@@ -1298,7 +1298,7 @@ function generateProtocol() {
 window.handleConfirmPixNotify = function(itemName, displayAmount) {
   const protocol = generateProtocol();
   appState.histories.unshift({
-    title: `${itemName} — PIX (R$ ${displayAmount})`,
+    title: `${itemName} - PIX (R$ ${displayAmount})`,
     place: 'Lar Infantil Girassol • Agora',
     protocol,
     status: 'Em conferência pela ONG',
@@ -1344,7 +1344,7 @@ window.confirmDeliveryIntent = function() {
   const itemName = appState.pendingDeliveryItem || 'Sabão em pó (pacote 1kg)';
   const protocol = generateProtocol();
   appState.histories.unshift({
-    title: `${itemName} — Entrega presencial`,
+    title: `${itemName} - Entrega presencial`,
     place: 'Lar Infantil Girassol • Agora',
     protocol,
     status: 'Aguardando entrega na portaria',
