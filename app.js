@@ -4,7 +4,7 @@
  * 100% espelhado nas telas do Figma (Untitled.pdf) e componentes React
  */
 
-const STORAGE_KEY = 'eqsol_final_state_v5';
+const STORAGE_KEY = 'eqsol_final_state_v6';
 
 const DEFAULT_STATE = {
   activeScreen: 'home',
@@ -165,7 +165,7 @@ const DEFAULT_STATE = {
       tag: 'Crianças',
       address: 'Rua das Palmeiras, 65 - Santa Felícia',
       status: '1 em falta: Fralda infantil M',
-      note: 'Atualizado há 12 dias',
+      note: '⚠ Painel desatualizado há 12 dias',
       tone: 'warning'
     },
     {
@@ -518,16 +518,46 @@ function renderRegister(kind) {
   `;
 }
 
+const ORG_STOCKS = {
+  'Abrigo São Francisco': [
+    { name: 'Fralda geriátrica G (pacote 20 un.)', category: 'Higiene e Cuidado', criterion: 'Meta da ONG: 30 pacotes/mês (restam 4)', state: 'lack', updated: 'Atualizado hoje às 08h15' },
+    { name: 'Óleo de soja (garrafa 900ml)', category: 'Despensa Básica', criterion: 'Meta da ONG: 24 garrafas/mês (restam 3)', state: 'lack', updated: 'Atualizado hoje às 08h15' },
+    { name: 'Café torrado e moído (pacote 500g)', category: 'Despensa Básica', criterion: 'Meta da ONG: 16 pacotes/mês (restam 2)', state: 'lack', updated: 'Atualizado hoje às 08h15' },
+    { name: 'Arroz tipo 1 (pacote 5kg)', category: 'Despensa Básica', criterion: 'Meta da ONG: 12 pacotes/mês (estoque atende o mês)', state: 'ok', updated: 'Atualizado ontem às 16h40' }
+  ],
+  'Casa de Apoio Esperança': [
+    { name: 'Kits de higiene bucal (escova + creme)', category: 'Higiene e Limpeza', criterion: 'Meta da ONG: 40 kits/mês (restam 6)', state: 'lack', updated: 'Atualizado ontem às 18h10' },
+    { name: 'Sabonete em barra (unidade)', category: 'Higiene e Limpeza', criterion: 'Meta da ONG: 60 un./mês (estoque suficiente)', state: 'ok', updated: 'Atualizado ontem às 18h10' },
+    { name: 'Agasalhos adultos (peças)', category: 'Vestuário', criterion: 'Acima da capacidade de armazenamento deste mês', state: 'excess', updated: 'Atualizado ontem às 18h10' }
+  ],
+  'Cozinha Comunitária São José': [
+    { name: 'Leite UHT integral (caixa 1L)', category: 'Alimentação', criterion: 'Meta da ONG: 60 litros/mês (restam 8)', state: 'lack', updated: 'Atualizado hoje às 07h45' },
+    { name: 'Molho de tomate (sachê 340g)', category: 'Alimentação', criterion: 'Meta da ONG: 50 sachês/mês (restam 10)', state: 'lack', updated: 'Atualizado hoje às 07h45' },
+    { name: 'Fubá mimoso (pacote 500g)', category: 'Despensa Básica', criterion: 'Acima da capacidade de armazenamento deste mês', state: 'excess', updated: 'Atualizado hoje às 07h45' }
+  ],
+  'Creche Comunitária Luz': [
+    { name: 'Fralda infantil M (pacote 36 un.)', category: 'Higiene Infantil', criterion: 'Meta da ONG: 20 pacotes/mês (restam 3)', state: 'lack', updated: 'Atualizado há 12 dias' },
+    { name: 'Achocolatado em pó (lata 400g)', category: 'Alimentação Infantil', criterion: 'Meta da ONG: 12 latas/mês (estoque suficiente)', state: 'ok', updated: 'Atualizado há 12 dias' }
+  ],
+  'Associação Bairro Solidário': [
+    { name: 'Arroz tipo 1 (pacote 5kg)', category: 'Despensa Básica', criterion: 'Meta da ONG: 15 pacotes/mês (estoque suficiente)', state: 'ok', updated: 'Atualizado hoje às 10h20' },
+    { name: 'Feijão carioca (pacote 1kg)', category: 'Despensa Básica', criterion: 'Meta da ONG: 20 pacotes/mês (estoque suficiente)', state: 'ok', updated: 'Atualizado hoje às 10h20' }
+  ]
+};
+
 function renderOrgPublic() {
   const params = new URLSearchParams(window.location.search);
   const orgParam = params.get('org');
   const selectedOrg = appState.orgs.find(o => o.name === orgParam) || appState.orgs[0];
   const isDemoOtherOrg = selectedOrg && selectedOrg.name !== 'Lar Infantil Girassol';
+  const displayStock = isDemoOtherOrg && ORG_STOCKS[selectedOrg.name]
+    ? ORG_STOCKS[selectedOrg.name]
+    : appState.stock;
 
   const counts = {
-    lack: appState.stock.filter(x => x.state === 'lack').length,
-    ok: appState.stock.filter(x => x.state === 'ok').length,
-    excess: appState.stock.filter(x => x.state === 'excess').length
+    lack: displayStock.filter(x => x.state === 'lack').length,
+    ok: displayStock.filter(x => x.state === 'ok').length,
+    excess: displayStock.filter(x => x.state === 'excess').length
   };
   const plural = (n, singular, pluralText) => `${n} ${n === 1 ? singular : pluralText}`;
 
@@ -571,7 +601,7 @@ function renderOrgPublic() {
         </div>
 
         <div class="stock-list">
-          ${appState.stock.map(item => `
+          ${displayStock.map(item => `
             <article class="stock-row tone-${item.state}">
               <div class="stock-copy">
                 <div>
@@ -784,8 +814,9 @@ function renderConfirmation() {
         <div class="next-step">
           <b>Próxima Etapa:</b>
           <p>
-            A coordenação confere o recebimento bancário e registra a compra do insumo.<br />
-            Quando isso acontecer, o status no seu perfil mudará para “Aplicado na despensa”.
+            ${tipo.toLowerCase().includes('presencial')
+              ? 'Compareça à portaria da instituição dentro do horário de atendimento informado (não é necessário agendar dia específico).<br />Ao entregar o item, a equipe da ONG dará baixa no recebimento e o status no seu perfil mudará para “Recebido na portaria”.'
+              : 'A coordenação confere o recebimento bancário e registra a compra do insumo.<br />Quando isso acontecer, o status no seu perfil mudará para “Aplicado na despensa”.'}
           </p>
         </div>
 
@@ -810,7 +841,7 @@ function renderAdmin() {
           <strong>Gestão da Despensa - Lar Infantil Girassol</strong>
         </div>
         <div class="header-actions">
-          <a class="btn btn-primary" href="recebimentos-ong.html">Recebimentos (${pendingReceiptsCount})</a>
+          <a class="btn btn-primary" href="recebimentos-ong.html">Recebimentos da Portaria (${pendingReceiptsCount})</a>
           <a class="btn btn-outline" href="index.html">Sair</a>
         </div>
       </header>
@@ -818,9 +849,9 @@ function renderAdmin() {
       <section class="profile-bar page-pad panel">
         <div>
           <h3>Perfil da Instituição: Lar Infantil Girassol (CNPJ 12.345.678/0001-90)</h3>
-          <p>Responsável: Maria Clara • Endereço: Rua das Acácias, 240 (Vila Mariana) • PIX: lar.girassol@eqsol.org.br</p>
+          <p>Responsável: ${appState.orgProfile?.manager || 'Maria Clara'} • Endereço: ${appState.orgProfile?.address || 'Rua das Acácias, 240 (Vila Mariana)'} • PIX: ${appState.orgProfile?.pix || 'lar.girassol@eqsol.org.br'}</p>
         </div>
-        <button class="btn btn-outline" onclick="showToast('Edição dos dados cadastrais aberta.')">Editar dados da ONG</button>
+        <button type="button" class="btn btn-outline" onclick="openEditOrgModal()">Editar dados da ONG</button>
       </section>
 
       <section class="panel admin-card">
@@ -840,7 +871,7 @@ function renderAdmin() {
                   ${StatusBadge(item.state)}
                   <h3>${item.name}</h3>
                 </div>
-                <p>Estoque: <strong>${item.currentQty ?? 0}/${item.targetQty ?? 15} ${item.unit || 'un.'}</strong> • Cálculo automático • Critério: ${item.adminCriterion} • ${item.updated}</p>
+                <p>Estoque: <strong>${item.currentQty ?? 0}/${item.targetQty ?? 15} ${item.unit || 'un.'}</strong> • ${item.manualOverride ? 'Ajuste manual (doação externa)' : 'Cálculo automático'} • Critério: ${item.adminCriterion} • ${item.updated}</p>
               </div>
 
               <div class="admin-actions-inline">
@@ -928,6 +959,34 @@ function renderAdmin() {
             <div class="modal-actions" style="margin-top: 18px;">
               <button type="button" class="btn btn-outline" onclick="closeAddItemModal()">Cancelar</button>
               <button type="submit" class="btn btn-primary">+ Cadastrar item</button>
+            </div>
+          </form>
+        </div>
+      ` : ''}
+
+      ${appState.showEditOrgModal ? `
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-edit-org-title">
+          <form class="modal-card" novalidate onsubmit="handleEditOrgSubmit(event)">
+            <span class="modal-badge ong">PERFIL DA INSTITUIÇÃO</span>
+            <h2 id="modal-edit-org-title">Editar dados da ONG</h2>
+            <p>Atualize as informações exibidas na página pública e nos comprovantes.</p>
+            <div class="modal-form">
+              <label class="field">
+                <span>Responsável pela despensa</span>
+                <input id="edit-org-manager" type="text" value="${appState.orgProfile?.manager || 'Maria Clara'}" required />
+              </label>
+              <label class="field">
+                <span>Endereço para entregas presenciais</span>
+                <input id="edit-org-address" type="text" value="${appState.orgProfile?.address || 'Rua das Acácias, 240 (Vila Mariana)'}" required />
+              </label>
+              <label class="field">
+                <span>Chave PIX institucional</span>
+                <input id="edit-org-pix" type="text" value="${appState.orgProfile?.pix || 'lar.girassol@eqsol.org.br'}" required />
+              </label>
+            </div>
+            <div class="modal-actions" style="margin-top: 18px;">
+              <button type="button" class="btn btn-outline" onclick="closeEditOrgModal()">Cancelar</button>
+              <button type="submit" class="btn btn-primary">Salvar alterações</button>
             </div>
           </form>
         </div>
@@ -1376,6 +1435,7 @@ window.handleStockDelta = function(idx, delta) {
   const item = appState.stock[idx];
   if (!item) return;
   item.currentQty = Math.max(0, Number(item.currentQty ?? 0) + delta);
+  item.manualOverride = false;
   item.state = computeAutoState(item);
   item.updated = 'Atualizado agora (automático)';
   persistState();
@@ -1402,10 +1462,36 @@ window.handleToggleDropdown = function(idx) {
 
 window.handleChangeStockState = function(idx, newState) {
   appState.stock[idx].state = newState;
+  appState.stock[idx].manualOverride = true;
+  appState.stock[idx].updated = 'Ajustado manualmente agora';
   appState.openDropdownIndex = null;
   persistState();
   renderApp();
-  showToast(`Estado de "${appState.stock[idx].name}" alterado com sucesso!`);
+  showToast(`Estado de "${appState.stock[idx].name}" ajustado manualmente!`);
+};
+
+window.openEditOrgModal = function() {
+  appState.showEditOrgModal = true;
+  persistState();
+  renderApp();
+};
+
+window.closeEditOrgModal = function() {
+  appState.showEditOrgModal = false;
+  persistState();
+  renderApp();
+};
+
+window.handleEditOrgSubmit = function(e) {
+  e.preventDefault();
+  const manager = (document.getElementById('edit-org-manager')?.value || '').trim() || 'Maria Clara';
+  const address = (document.getElementById('edit-org-address')?.value || '').trim() || 'Rua das Acácias, 240 (Vila Mariana)';
+  const pix = (document.getElementById('edit-org-pix')?.value || '').trim() || 'lar.girassol@eqsol.org.br';
+  appState.orgProfile = { manager, address, pix };
+  appState.showEditOrgModal = false;
+  persistState();
+  renderApp();
+  showToast('Dados da instituição atualizados com sucesso!');
 };
 
 window.openAddItemModal = function() {
@@ -1439,6 +1525,21 @@ window.handleNewItemSubmit = function(e) {
       hintEl.className = 'input-hint error';
     }
     showToast('Informe o nome do item.');
+    return;
+  }
+
+  const normalized = name.toLowerCase().replace(/\s+/g, ' ');
+  const isDuplicate = appState.stock.some(item => {
+    const existing = item.name.toLowerCase().replace(/\s+/g, ' ');
+    return existing === normalized || existing.startsWith(normalized + ' (') || normalized.startsWith(existing.split(' (')[0]);
+  });
+  if (isDuplicate) {
+    if (nameEl) nameEl.classList.add('input-error');
+    if (hintEl) {
+      hintEl.textContent = '⚠ Este item já está cadastrado na despensa.';
+      hintEl.className = 'input-hint error';
+    }
+    showToast('Item duplicado! Este insumo já existe na despensa.');
     return;
   }
 
@@ -1500,12 +1601,24 @@ window.handleWalkinSubmit = function(e) {
   const match = appState.stock.find(s => s.name.toLowerCase().includes(itemName.toLowerCase()));
   if (match) {
     match.state = newState;
+    match.manualOverride = true;
     match.currentQty = Number(match.currentQty ?? 0) + 1;
     match.updated = 'Atualizado agora (portaria)';
   }
 
+  const stateLabel = newState === 'lack' ? 'Em falta' : (newState === 'excess' ? 'Em excesso' : 'Suficiente');
+  appState.receipts.unshift({
+    key: itemName.split(' ')[0],
+    name: itemName,
+    detail: `Entrada na portaria • ${obs} • Baixa realizada agora`,
+    sub: '',
+    targetState: stateLabel,
+    confirmedStateLabel: stateLabel,
+    confirmed: true
+  });
+
   persistState();
-  showToast(`Entrada registrada! Despensa atualizada.`);
+  showToast(`Entrada de "${itemName}" registrada na lista!`);
   renderApp();
 };
 
