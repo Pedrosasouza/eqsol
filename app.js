@@ -200,6 +200,8 @@ function showToast(msg) {
   if (old) old.remove();
   const t = document.createElement('div');
   t.className = 'toast-msg';
+  t.setAttribute('role', 'status');
+  t.setAttribute('aria-live', 'polite');
   t.textContent = msg;
   document.body.appendChild(t);
   setTimeout(() => { if (t.parentNode) t.remove(); }, 3200);
@@ -298,29 +300,37 @@ function renderHome() {
             placeholder="Buscar por ONG, bairro ou item (ex.: Sabão, Leite, Fralda)..."
             oninput="handleHomeSearch(this.value)"
           />
-          ${['Todas', 'Crianças', 'Idosos', 'Alimentação'].map(cat => `
-            <button class="${filter === cat ? 'active' : ''}" onclick="handleHomeFilter('${cat}')">
-              ${cat}${cat === 'Todas' ? ' (6)' : ''}
+          ${['Todas', 'Crianças', 'Idosos', 'Alimentação', 'Acolhimento'].map(cat => `
+            <button type="button" class="${filter === cat ? 'active' : ''}" aria-pressed="${filter === cat}" onclick="handleHomeFilter('${cat}')">
+              ${cat}${cat === 'Todas' ? ` (${appState.orgs.length})` : ''}
             </button>
           `).join('')}
         </div>
 
-        <div class="org-grid">
-          ${visible.map(org => `
-            <article class="org-card top-${org.tone}">
-              <div class="card-title">
-                <h3>${org.name}</h3>
-                <span class="tag">${org.tag}</span>
-              </div>
-              <p>${org.address}</p>
-              ${StatusBadge(org.tone === 'ok' ? 'ok' : (org.tone === 'warning' ? 'warning' : 'lack'), org.status)}
-              <small>${org.note}</small>
-              <a class="card-link" href="painel-doador.html">
-                Ver lista da despensa <b>→</b>
-              </a>
-            </article>
-          `).join('')}
-        </div>
+        ${visible.length === 0 ? `
+          <div class="panel" style="padding: 32px; text-align: center; margin-top: 16px;">
+            <h3 style="margin-bottom: 8px;">Nenhuma instituição encontrada</h3>
+            <p style="margin-bottom: 16px;">Não encontramos ONGs para a busca ou categoria selecionada.</p>
+            <button type="button" class="btn btn-outline" onclick="handleClearHomeFilters()">Limpar busca e filtros</button>
+          </div>
+        ` : `
+          <div class="org-grid">
+            ${visible.map(org => `
+              <article class="org-card top-${org.tone}">
+                <div class="card-title">
+                  <h3>${org.name}</h3>
+                  <span class="tag">${org.tag}</span>
+                </div>
+                <p>${org.address}</p>
+                ${StatusBadge(org.tone === 'ok' ? 'ok' : (org.tone === 'warning' ? 'warning' : 'lack'), org.status)}
+                <small>${org.note}</small>
+                <a class="card-link" href="${org.name === 'Lar Infantil Girassol' ? 'painel-doador.html' : `painel-doador.html?org=${encodeURIComponent(org.name)}`}">
+                  ${org.name === 'Lar Infantil Girassol' ? 'Ver lista da despensa' : 'Ver despensa (demonstração)'} <b>→</b>
+                </a>
+              </article>
+            `).join('')}
+          </div>
+        `}
       </section>
     </main>
   `;
@@ -339,11 +349,11 @@ function renderLogin(forcedRole) {
           <h1>${isOrg ? 'Acesse sua conta' : 'Entrar como doador'}</h1>
           <p>${isOrg ? 'Escolha seu perfil de acesso para continuar:' : 'Acompanhe o destino das suas doações presenciais e via PIX:'}</p>
           
-          <div class="tabs">
-            <button type="button" class="${isOrg ? 'active' : ''}" onclick="handleLoginRoleChange('ong')">
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="${isOrg}" class="${isOrg ? 'active' : ''}" onclick="handleLoginRoleChange('ong')">
               Sou Gestor de ONG
             </button>
-            <button type="button" class="${!isOrg ? (forcedRole ? 'active accent-active' : 'active') : ''}" onclick="handleLoginRoleChange('donor')">
+            <button type="button" role="tab" aria-selected="${!isOrg}" class="${!isOrg ? (forcedRole ? 'active accent-active' : 'active') : ''}" onclick="handleLoginRoleChange('donor')">
               Sou Doador
             </button>
           </div>
@@ -419,11 +429,11 @@ function renderRegister(kind) {
           <h1>${isDonor ? 'Crie seu cadastro' : 'Cadastre sua instituição'}</h1>
           <p>${isDonor ? 'Selecione como deseja participar e preencha seus dados básicos:' : 'Publique as necessidades da sua despensa e receba doações sem desperdício:'}</p>
 
-          <div class="tabs">
-            <button type="button" class="${isDonor ? 'active accent-active' : ''}" onclick="window.location.href='cadastro.html'">
+          <div class="tabs" role="tablist">
+            <button type="button" role="tab" aria-selected="${isDonor}" class="${isDonor ? 'active accent-active' : ''}" onclick="window.location.href='cadastro.html'">
               Quero ser Doador
             </button>
-            <button type="button" class="${!isDonor ? 'active' : ''}" onclick="window.location.href='cadastro-ong.html'">
+            <button type="button" role="tab" aria-selected="${!isDonor}" class="${!isDonor ? 'active' : ''}" onclick="window.location.href='cadastro-ong.html'">
               Represento uma ONG
             </button>
           </div>
@@ -440,18 +450,17 @@ function renderRegister(kind) {
                     <option>Higiene e Saúde</option>
                   </select>
                 ` : `
-                  <input id="${id}" class="${mono ? 'mono' : ''}" type="${type}" value="${val}" ${type === 'email' ? `oninput="validateAuthField(this, 'email')"` : (id === 'reg-password' ? `oninput="validateAuthField(this, 'register-password')"` : (id === 'reg-password-confirm' ? `oninput="validateAuthField(this, 'password-confirm')"` : ''))} required />
-                  ${type === 'email' ? `<small id="${id}-hint" class="input-hint ok">✓ E-mail válido</small>` : ''}
-                  ${id === 'reg-password' ? `<small id="${id}-hint" class="input-hint ok">✓ Senha preenchida (mín. 8 caracteres)</small>` : ''}
-                  ${id === 'reg-password-confirm' ? `<small id="${id}-hint" class="input-hint ok">✓ Senhas conferem</small>` : ''}
+                  <input id="${id}" class="${mono ? 'mono' : ''}" type="${type}" value="${val}" ${type === 'email' ? `oninput="validateAuthField(this, 'email')"` : (id === 'reg-password' ? `oninput="validateAuthField(this, 'register-password')"` : (id === 'reg-password-confirm' ? `oninput="validateAuthField(this, 'password-confirm')"` : `oninput="validateAuthField(this, 'required')"`))} required />
+                  ${type === 'email' ? `<small id="${id}-hint" class="input-hint ok">✓ E-mail válido</small>` : (id === 'reg-password' ? `<small id="${id}-hint" class="input-hint ok">✓ Senha preenchida (mín. 8 caracteres)</small>` : (id === 'reg-password-confirm' ? `<small id="${id}-hint" class="input-hint ok">✓ Senhas conferem</small>` : `<small id="${id}-hint" class="input-hint"></small>`))}
                 `}
               </label>
             `).join('')}
           </div>
 
           <label class="check">
-            <input type="checkbox" checked required /> Aceito os Termos de Uso
+            <input id="reg-terms" type="checkbox" checked onchange="validateTermsCheckbox(this)" required /> Aceito os Termos de Uso
           </label>
+          <small id="reg-terms-hint" class="input-hint" style="margin-top:-10px;margin-bottom:12px;"></small>
 
           <button type="submit" class="btn ${isDonor ? 'btn-accent' : 'btn-primary'} full">
             ${isDonor ? 'Criar conta de doador' : 'Cadastrar instituição e abrir despensa →'}
@@ -510,11 +519,17 @@ function renderRegister(kind) {
 }
 
 function renderOrgPublic() {
+  const params = new URLSearchParams(window.location.search);
+  const orgParam = params.get('org');
+  const selectedOrg = appState.orgs.find(o => o.name === orgParam) || appState.orgs[0];
+  const isDemoOtherOrg = selectedOrg && selectedOrg.name !== 'Lar Infantil Girassol';
+
   const counts = {
     lack: appState.stock.filter(x => x.state === 'lack').length,
     ok: appState.stock.filter(x => x.state === 'ok').length,
     excess: appState.stock.filter(x => x.state === 'excess').length
   };
+  const plural = (n, singular, pluralText) => `${n} ${n === 1 ? singular : pluralText}`;
 
   const pendingItem = appState.pendingDeliveryItem;
 
@@ -523,8 +538,8 @@ function renderOrgPublic() {
       ${InternalHeader(
         'index.html',
         'Ver ONGs',
-        'Lar Infantil Girassol',
-        'Rua das Acácias, 240 — Vila Mariana • Recebimento presencial: Seg a Sáb, 08h às 17h',
+        selectedOrg ? selectedOrg.name : 'Lar Infantil Girassol',
+        `${selectedOrg ? selectedOrg.address : 'Rua das Acácias, 240 — Vila Mariana'} • Recebimento presencial: Seg a Sáb, 08h às 17h${isDemoOtherOrg ? ' • (Lista demonstrativa)' : ''}`,
         appState.fromOrgPanel
           ? `<a class="btn btn-primary" href="painel-ong.html" onclick="handleReturnToOrgPanel()">← Voltar ao painel da ONG</a>`
           : ''
@@ -536,21 +551,21 @@ function renderOrgPublic() {
             ${StatusBadge('lack')}
             <span>
               PRECISA DE DOAÇÃO AGORA
-              <strong>${counts.lack} itens em falta</strong>
+              <strong>${plural(counts.lack, 'item em falta', 'itens em falta')}</strong>
             </span>
           </div>
           <div>
             ${StatusBadge('ok')}
             <span>
               ABASTECIMENTO REGULAR
-              <strong>${counts.ok} item suficiente</strong>
+              <strong>${plural(counts.ok, 'item suficiente', 'itens suficientes')}</strong>
             </span>
           </div>
           <div>
             ${StatusBadge('excess')}
             <span>
               ESTOQUE CHEIO (NÃO DOAR)
-              <strong>${counts.excess} item em excesso</strong>
+              <strong>${plural(counts.excess, 'item em excesso', 'itens em excesso')}</strong>
             </span>
           </div>
         </div>
@@ -586,7 +601,7 @@ function renderOrgPublic() {
       </section>
 
       ${pendingItem ? `
-        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-delivery-title">
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-delivery-title" onclick="if (event.target === this) closeDeliveryConfirmModal()">
           <div class="modal-card">
             <span class="modal-badge">CONFIRMAÇÃO DE ENTREGA PRESENCIAL</span>
             <h2 id="modal-delivery-title">Confirmar intenção de entrega?</h2>
@@ -621,6 +636,11 @@ function parsePixValue(raw) {
 }
 
 function renderPix() {
+  const params = new URLSearchParams(window.location.search);
+  const selectedItemName = params.get('item') || 'Sabão em pó (pacote 1kg)';
+  const matchedStockItem = appState.stock.find(s => s.name === selectedItemName);
+  const selectedItemState = matchedStockItem ? matchedStockItem.state : 'lack';
+
   const isCustom = appState.pixMode === 'custom' && (appState.customPix || '').trim().length > 0;
   const customParsed = isCustom ? parsePixValue(appState.customPix) : null;
   const hasError = isCustom && !customParsed.valid;
@@ -644,9 +664,9 @@ function renderPix() {
           <div class="selected-item">
             <div>
               <span>ITEM ESCOLHIDO PARA APOIO</span>
-              <h2>Sabão em pó (pacote 1kg)</h2>
+              <h2>${selectedItemName}</h2>
             </div>
-            ${StatusBadge('lack')}
+            ${StatusBadge(selectedItemState)}
           </div>
 
           <label>Contribuir com valor sugerido</label>
@@ -701,15 +721,15 @@ function renderPix() {
             <h2>QR Code PIX pronto para leitura</h2>
             <p>Escaneie no aplicativo do seu banco ou use o código Copia e Cola:</p>
             <img src="assets/9029f.svg" alt="QR Code PIX" />
-            <h3>R$ ${displayAmount} • Sabão em pó (1kg)</h3>
+            <h3>R$ ${displayAmount} • ${selectedItemName}</h3>
             <small>Favorecido: Lar Infantil Girassol (CNPJ 12.345.678/0001-90)</small>
 
             <label>Chave PIX Copia e Cola</label>
             <code>00020126580014BR.GOV.BCB.PIX0136lar.girassol@eqsol.org.br</code>
 
-            <a class="btn btn-accent full" href="confirmacao.html?item=Sab%C3%A3o%20em%20p%C3%B3%20(pacote%201kg)&valor=R$%20${encodeURIComponent(displayAmount)}&tipo=PIX">
+            <button type="button" class="btn btn-accent full" onclick="handleConfirmPixNotify('${selectedItemName.replace(/'/g, "\\'")}', '${displayAmount.replace(/'/g, "\\'")}')">
               Já fiz o PIX — avisar a ONG →
-            </a>
+            </button>
           `}
         </section>
       </div>
@@ -722,6 +742,7 @@ function renderConfirmation() {
   const itemName = params.get('item') || 'Sabão em pó (pacote 1kg)';
   const valor = params.get('valor') || 'R$ 20,00';
   const tipo = params.get('tipo') || 'PIX Vinculado';
+  const protocol = params.get('protocol') || '#EQ-2026-8492';
 
   return `
     <main>
@@ -735,7 +756,7 @@ function renderConfirmation() {
       <section class="panel receipt-card">
         <div class="receipt-top">
           ${StatusBadge('ok', 'Aviso de doação enviado')}
-          <code>Protocolo #EQ-2026-8492</code>
+          <code>Protocolo ${protocol}</code>
         </div>
 
         <h1>Obrigado pela sua contribuição, Lucas!</h1>
@@ -779,6 +800,7 @@ function renderConfirmation() {
 
 function renderAdmin() {
   const openIdx = appState.openDropdownIndex;
+  const pendingReceiptsCount = appState.receipts.filter(r => !r.confirmed).length;
 
   return `
     <main>
@@ -788,7 +810,7 @@ function renderAdmin() {
           <strong>Gestão da Despensa — Lar Infantil Girassol</strong>
         </div>
         <div class="header-actions">
-          <a class="btn btn-primary" href="recebimentos-ong.html">Recebimentos (2)</a>
+          <a class="btn btn-primary" href="recebimentos-ong.html">Recebimentos (${pendingReceiptsCount})</a>
           <a class="btn btn-outline" href="index.html">Sair</a>
         </div>
       </header>
@@ -854,7 +876,7 @@ function renderAdmin() {
       </section>
 
       ${appState.showAddItemModal ? `
-        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-add-item-title">
+        <div class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-add-item-title" onclick="if (event.target === this) closeAddItemModal()">
           <form class="modal-card" novalidate onsubmit="handleNewItemSubmit(event)">
             <span class="modal-badge ong">GESTÃO DA DESPENSA • NOVO INSUMO</span>
             <h2 id="modal-add-item-title">Cadastrar novo item na despensa</h2>
@@ -893,12 +915,12 @@ function renderAdmin() {
               <div class="modal-form-row">
                 <label class="field">
                   <span>Meta mensal (mínimo) *</span>
-                  <input id="new-item-target" type="number" min="1" value="20" required />
+                  <input id="new-item-target" type="number" min="1" placeholder="Ex.: 20" required />
                 </label>
 
                 <label class="field">
                   <span>Quantidade atual em estoque *</span>
-                  <input id="new-item-qty" type="number" min="0" value="4" required />
+                  <input id="new-item-qty" type="number" min="0" placeholder="Ex.: 4" required />
                 </label>
               </div>
             </div>
@@ -964,7 +986,7 @@ function renderReceipts() {
               </div>
 
               ${row.confirmed ? `
-                <strong class="confirmed">Estoque marcado Suficiente ✓</strong>
+                <strong class="confirmed">Estoque marcado ${row.confirmedStateLabel || row.targetState || 'Suficiente'} ✓</strong>
               ` : `
                 <div class="row">
                   <select id="receipt-sel-${idx}">
@@ -988,6 +1010,10 @@ function renderReceipts() {
 function renderProfile() {
   const filter = appState.historyFilter || 'Todas';
   const filteredHistories = appState.histories.filter(h => filter === 'Todas' || h.kind === filter);
+  const totalCount = appState.histories.length;
+  const pixCount = appState.histories.filter(h => h.kind === 'PIX').length;
+  const presCount = appState.histories.filter(h => h.kind === 'Presencial').length;
+  const uniqueOrgsCount = new Set(appState.histories.map(h => (h.place || '').split('•')[0].trim()).filter(Boolean)).size || 1;
 
   return `
     <main>
@@ -1019,7 +1045,7 @@ function renderProfile() {
           </div>
           <div class="donor-info highlight">
             <small>CONTRIBUIÇÕES REGISTRADAS</small>
-            <strong>4 contribuições em 3 instituições</strong>
+            <strong>${totalCount} ${totalCount === 1 ? 'contribuição' : 'contribuições'} em ${uniqueOrgsCount} ${uniqueOrgsCount === 1 ? 'instituição' : 'instituições'}</strong>
           </div>
 
           <button class="btn btn-outline full" onclick="showToast('Edição dos dados do perfil aberta.')">
@@ -1034,11 +1060,14 @@ function renderProfile() {
               <p>Acompanhe o status de confirmação de cada doação realizada.</p>
             </div>
             <div class="pills">
-              ${['Todas', 'PIX', 'Presencial'].map(x => `
-                <button class="${filter === x ? 'active' : ''}" onclick="handleHistoryFilter('${x}')">
-                  ${x} (${x === 'Todas' ? 4 : 2})
-                </button>
-              `).join('')}
+              ${['Todas', 'PIX', 'Presencial'].map(x => {
+                const count = x === 'Todas' ? totalCount : (x === 'PIX' ? pixCount : presCount);
+                return `
+                  <button type="button" class="${filter === x ? 'active' : ''}" aria-pressed="${filter === x}" onclick="handleHistoryFilter('${x}')">
+                    ${x} (${count})
+                  </button>
+                `;
+              }).join('')}
             </div>
           </div>
 
@@ -1071,6 +1100,14 @@ window.handleHomeSearch = function(val) {
 
 window.handleHomeFilter = function(filter) {
   appState.homeFilter = filter;
+  persistState();
+  const root = document.getElementById('app-root');
+  if (root) root.innerHTML = renderHome();
+};
+
+window.handleClearHomeFilters = function() {
+  appState.homeSearch = '';
+  appState.homeFilter = 'Todas';
   persistState();
   const root = document.getElementById('app-root');
   if (root) root.innerHTML = renderHome();
@@ -1134,15 +1171,34 @@ window.validateAuthField = function(inputEl, mode) {
     } else {
       msg = '✓ Senhas conferem';
     }
+  } else if (mode === 'required') {
+    if (!val) {
+      valid = false;
+      msg = '⚠ Campo obrigatório.';
+    } else {
+      msg = '';
+    }
   }
 
   inputEl.classList.toggle('input-error', !valid);
   if (hintEl) {
     hintEl.textContent = msg;
     hintEl.classList.remove('ok', 'error');
-    hintEl.classList.add(valid ? 'ok' : 'error');
+    if (msg) hintEl.classList.add(valid ? 'ok' : 'error');
   }
   return valid;
+};
+
+window.validateTermsCheckbox = function(checkboxEl) {
+  if (!checkboxEl) return false;
+  const checked = !!checkboxEl.checked;
+  const hintEl = document.getElementById('reg-terms-hint');
+  if (hintEl) {
+    hintEl.textContent = checked ? '' : '⚠ Você precisa aceitar os Termos de Uso para continuar.';
+    hintEl.classList.remove('ok', 'error');
+    if (!checked) hintEl.classList.add('error');
+  }
+  return checked;
 };
 
 window.handleLoginSubmit = function(e, role) {
@@ -1162,13 +1218,26 @@ window.handleLoginSubmit = function(e, role) {
 
 window.handleRegisterSubmit = function(e, kind) {
   e.preventDefault();
-  const emailOk = validateAuthField(document.getElementById('reg-email'), 'email');
-  const passOk = validateAuthField(document.getElementById('reg-password'), 'register-password');
-  const confirmEl = document.getElementById('reg-password-confirm');
-  const confirmOk = confirmEl ? validateAuthField(confirmEl, 'password-confirm') : true;
+  const form = e.target;
+  const requiredInputs = form ? Array.from(form.querySelectorAll('input[required]')) : [];
+  let allRequiredOk = true;
 
-  if (!emailOk || !passOk || !confirmOk) {
-    showToast('Verifique o e-mail e a senha antes de concluir o cadastro.');
+  requiredInputs.forEach(input => {
+    if (input.type === 'checkbox') {
+      if (!validateTermsCheckbox(input)) allRequiredOk = false;
+    } else if (input.id === 'reg-email') {
+      if (!validateAuthField(input, 'email')) allRequiredOk = false;
+    } else if (input.id === 'reg-password') {
+      if (!validateAuthField(input, 'register-password')) allRequiredOk = false;
+    } else if (input.id === 'reg-password-confirm') {
+      if (!validateAuthField(input, 'password-confirm')) allRequiredOk = false;
+    } else {
+      if (!validateAuthField(input, 'required')) allRequiredOk = false;
+    }
+  });
+
+  if (!allRequiredOk) {
+    showToast('Preencha todos os campos obrigatórios e aceite os Termos de Uso.');
     return;
   }
   if (kind === 'donor') {
@@ -1222,6 +1291,33 @@ window.handleGeneratePix = function() {
   showToast('QR Code PIX gerado com sucesso!');
 };
 
+function generateProtocol() {
+  return `#EQ-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+}
+
+window.handleConfirmPixNotify = function(itemName, displayAmount) {
+  const protocol = generateProtocol();
+  appState.histories.unshift({
+    title: `${itemName} — PIX (R$ ${displayAmount})`,
+    place: 'Lar Infantil Girassol • Agora',
+    protocol,
+    status: 'Em conferência pela ONG',
+    kind: 'PIX',
+    tone: 'warning'
+  });
+  appState.receipts.unshift({
+    key: itemName.split(' ')[0],
+    name: itemName,
+    detail: `Doador: Lucas Mendes • PIX vinculado (R$ ${displayAmount}) • Protocolo ${protocol}`,
+    sub: 'Enviado agora • Escolha abaixo se o item continua em falta ou já atingiu o suficiente:',
+    targetState: 'Suficiente',
+    confirmed: false
+  });
+  appState.pixGenerated = false;
+  persistState();
+  window.location.href = `confirmacao.html?item=${encodeURIComponent(itemName)}&valor=${encodeURIComponent('R$ ' + displayAmount)}&tipo=PIX&protocol=${encodeURIComponent(protocol)}`;
+};
+
 window.handleGoToPublicFromOrg = function() {
   appState.fromOrgPanel = true;
   persistState();
@@ -1246,9 +1342,26 @@ window.closeDeliveryConfirmModal = function() {
 
 window.confirmDeliveryIntent = function() {
   const itemName = appState.pendingDeliveryItem || 'Sabão em pó (pacote 1kg)';
+  const protocol = generateProtocol();
+  appState.histories.unshift({
+    title: `${itemName} — Entrega presencial`,
+    place: 'Lar Infantil Girassol • Agora',
+    protocol,
+    status: 'Aguardando entrega na portaria',
+    kind: 'Presencial',
+    tone: 'warning'
+  });
+  appState.receipts.unshift({
+    key: itemName.split(' ')[0],
+    name: itemName,
+    detail: `Doador: Lucas Mendes • Entrega presencial agendada • Protocolo ${protocol}`,
+    sub: 'Agendado agora • Escolha abaixo o estado do item após o recebimento:',
+    targetState: 'Suficiente',
+    confirmed: false
+  });
   appState.pendingDeliveryItem = null;
   persistState();
-  window.location.href = `confirmacao.html?item=${encodeURIComponent(itemName)}&tipo=Presencial&valor=Entrega%20Presencial`;
+  window.location.href = `confirmacao.html?item=${encodeURIComponent(itemName)}&tipo=Presencial&valor=Entrega%20Presencial&protocol=${encodeURIComponent(protocol)}`;
 };
 
 function computeAutoState(item) {
@@ -1329,10 +1442,29 @@ window.handleNewItemSubmit = function(e) {
     return;
   }
 
+  const targetRaw = targetEl ? targetEl.value.trim() : '';
+  const qtyRaw = qtyEl ? qtyEl.value.trim() : '';
+  const parsedTarget = parseInt(targetRaw, 10);
+  const parsedQty = parseInt(qtyRaw, 10);
+
+  if (!targetRaw || Number.isNaN(parsedTarget) || parsedTarget < 1) {
+    if (targetEl) targetEl.classList.add('input-error');
+    showToast('Informe uma meta mensal válida (mínimo 1).');
+    return;
+  }
+  if (targetEl) targetEl.classList.remove('input-error');
+
+  if (qtyRaw === '' || Number.isNaN(parsedQty) || parsedQty < 0) {
+    if (qtyEl) qtyEl.classList.add('input-error');
+    showToast('Informe a quantidade atual em estoque (0 ou maior).');
+    return;
+  }
+  if (qtyEl) qtyEl.classList.remove('input-error');
+
   const category = catEl ? catEl.value : 'Despensa Básica';
   const unit = unitEl ? unitEl.value : 'un.';
-  const targetQty = Math.max(1, parseInt(targetEl ? targetEl.value : '20', 10) || 20);
-  const currentQty = Math.max(0, parseInt(qtyEl ? qtyEl.value : '0', 10) || 0);
+  const targetQty = parsedTarget;
+  const currentQty = parsedQty;
 
   const newItem = {
     name,
@@ -1379,17 +1511,32 @@ window.handleWalkinSubmit = function(e) {
 
 window.handleConfirmReceipt = function(idx) {
   const row = appState.receipts[idx];
+  const selEl = document.getElementById(`receipt-sel-${idx}`);
+  const selectedText = selEl ? selEl.value : 'Mudar p/ Suficiente';
+
+  let newState = 'ok';
+  let label = 'Suficiente';
+  if (selectedText.includes('Em falta')) {
+    newState = 'lack';
+    label = 'Em falta';
+  } else if (selectedText.includes('Em excesso')) {
+    newState = 'excess';
+    label = 'Em excesso';
+  }
+
   row.confirmed = true;
+  row.confirmedStateLabel = label;
 
   // Match and update stock
   const match = appState.stock.find(s => s.name.includes(row.key));
   if (match) {
-    match.state = 'ok';
+    match.state = newState;
+    match.updated = 'Atualizado agora (recebimentos)';
   }
 
   persistState();
   renderApp();
-  showToast(`Entrada confirmada! Estoque atualizado para Suficiente.`);
+  showToast(`Entrada confirmada! Estoque marcado como ${label}.`);
 };
 
 window.handleHistoryFilter = function(filter) {
@@ -1460,5 +1607,26 @@ function renderApp() {
 
   root.innerHTML = html;
 }
+
+document.addEventListener('keydown', function(e) {
+  if (e.key !== 'Escape') return;
+  if (appState.pendingDeliveryItem) {
+    closeDeliveryConfirmModal();
+  } else if (appState.showAddItemModal) {
+    closeAddItemModal();
+  } else if (appState.openDropdownIndex !== null) {
+    appState.openDropdownIndex = null;
+    persistState();
+    renderApp();
+  }
+});
+
+document.addEventListener('click', function(e) {
+  if (appState.openDropdownIndex !== null && !e.target.closest('.dropdown')) {
+    appState.openDropdownIndex = null;
+    persistState();
+    renderApp();
+  }
+});
 
 document.addEventListener('DOMContentLoaded', renderApp);
