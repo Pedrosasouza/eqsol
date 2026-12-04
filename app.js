@@ -210,7 +210,7 @@ function showToast(msg) {
 function Brand() {
   return `
     <div class="brand">
-      <span class="brand-mark">
+      <span class="brand-mark" aria-hidden="true">
         <span>●</span>⌁
       </span>
       <span>
@@ -243,13 +243,13 @@ function PublicHeader() {
   `;
 }
 
-function InternalHeader(backUrl, backLabel, title, subtitle, actionsHtml = '') {
+function InternalHeader(backUrl, backLabel, title, subtitle, actionsHtml = '', useH1 = false) {
   return `
     <header class="internal-header">
       <a class="btn btn-outline" href="${backUrl}">← ${backLabel}</a>
       ${(title || subtitle) ? `
         <div class="header-copy">
-          ${title ? `<h3>${title}</h3>` : ''}
+          ${title ? (useH1 ? `<h1 class="header-title">${title}</h1>` : `<p class="header-title">${title}</p>`) : ''}
           ${subtitle ? `<p>${subtitle}</p>` : ''}
         </div>
       ` : ''}
@@ -294,8 +294,10 @@ function renderHome() {
 
       <section id="ongs" class="page-pad">
         <div class="searchbar">
+          <label for="home-search-input" class="sr-only">Buscar por ONG, bairro ou item</label>
           <input 
             id="home-search-input" 
+            aria-label="Buscar por ONG, bairro ou item"
             value="${appState.homeSearch || ''}" 
             placeholder="Buscar por ONG, bairro ou item (ex.: Sabão, Leite, Fralda)..."
             oninput="handleHomeSearch(this.value)"
@@ -309,7 +311,7 @@ function renderHome() {
 
         ${visible.length === 0 ? `
           <div class="panel" style="padding: 32px; text-align: center; margin-top: 16px;">
-            <h3 style="margin-bottom: 8px;">Nenhuma instituição encontrada</h3>
+            <h2 style="margin-bottom: 8px; font-size: 18px;">Nenhuma instituição encontrada</h2>
             <p style="margin-bottom: 16px;">Não encontramos ONGs para a busca ou categoria selecionada.</p>
             <button type="button" class="btn btn-outline" onclick="handleClearHomeFilters()">Limpar busca e filtros</button>
           </div>
@@ -318,7 +320,7 @@ function renderHome() {
             ${visible.map(org => `
               <article class="org-card top-${org.tone}">
                 <div class="card-title">
-                  <h3>${org.name}</h3>
+                  <h2>${org.name}</h2>
                   <span class="tag">${org.tag}</span>
                 </div>
                 <p>${org.address}</p>
@@ -365,7 +367,7 @@ function renderLogin(forcedRole) {
           </label>
 
           <div class="password-label">
-            <span>Senha</span>
+            <label for="login-password">Senha</label>
             <a href="#" onclick="showToast('Link de recuperação enviado ao e-mail cadastrado.')">Esqueci a senha</a>
           </div>
           <input id="login-password" class="input" type="password" placeholder="Digite sua senha" value="eqsol2026demo" oninput="validateAuthField(this, 'password')" required />
@@ -572,7 +574,8 @@ function renderOrgPublic() {
         `${selectedOrg ? selectedOrg.address : 'Rua das Acácias, 240 - Vila Mariana'} • Recebimento presencial: Seg a Sáb, 08h às 17h`,
         appState.fromOrgPanel
           ? `<a class="btn btn-primary" href="painel-ong.html" onclick="handleReturnToOrgPanel()">← Voltar ao painel da ONG</a>`
-          : ''
+          : '',
+        true
       )}
 
       <section class="page-pad">
@@ -606,7 +609,7 @@ function renderOrgPublic() {
               <div class="stock-copy">
                 <div>
                   ${StatusBadge(item.state)}
-                  <h3>${item.name}</h3>
+                  <h2>${item.name}</h2>
                 </div>
                 <p>${item.category} • ${item.criterion}</p>
                 <small>${item.updated}</small>
@@ -686,7 +689,9 @@ function renderPix() {
         'painel-doador.html',
         'Voltar',
         'Lar Infantil Girassol',
-        'Doação via PIX vinculada a item prioritário'
+        'Doação via PIX vinculada a item prioritário',
+        '',
+        true
       )}
 
       <div class="pix-layout page-pad">
@@ -699,7 +704,7 @@ function renderPix() {
             ${StatusBadge(selectedItemState)}
           </div>
 
-          <label>Contribuir com valor sugerido</label>
+          <p class="pix-section-label">Contribuir com valor sugerido</p>
           <div class="amounts">
             <button type="button" class="${activeSuggested === '10' ? 'active' : ''}" onclick="handlePixAmount('10')">
               R$ 10,00
@@ -754,7 +759,7 @@ function renderPix() {
             <h3>R$ ${displayAmount} • ${selectedItemName}</h3>
             <small>Favorecido: Lar Infantil Girassol (CNPJ 12.345.678/0001-90)</small>
 
-            <label>Chave PIX Copia e Cola</label>
+            <p class="pix-section-label">Chave PIX Copia e Cola</p>
             <code>00020126580014BR.GOV.BCB.PIX0136lar.girassol@eqsol.org.br</code>
 
             <button type="button" class="btn btn-accent full" onclick="handleConfirmPixNotify('${selectedItemName.replace(/'/g, "\\'")}', '${displayAmount.replace(/'/g, "\\'")}')">
@@ -777,8 +782,8 @@ function renderConfirmation() {
   return `
     <main>
       ${InternalHeader(
-        'painel-doador.html',
-        'Voltar à ONG',
+        'index.html',
+        'Início',
         'Registro de Contribuição',
         'Lar Infantil Girassol • Vila Mariana'
       )}
@@ -848,7 +853,7 @@ function renderAdmin() {
 
       <section class="profile-bar page-pad panel">
         <div>
-          <h3>Perfil da Instituição: Lar Infantil Girassol (CNPJ 12.345.678/0001-90)</h3>
+          <h2>Perfil da Instituição: Lar Infantil Girassol (CNPJ 12.345.678/0001-90)</h2>
           <p>Responsável: ${appState.orgProfile?.manager || 'Maria Clara'} • Endereço: ${appState.orgProfile?.address || 'Rua das Acácias, 240 (Vila Mariana)'} • PIX: ${appState.orgProfile?.pix || 'lar.girassol@eqsol.org.br'}</p>
         </div>
         <button type="button" class="btn btn-outline" onclick="openEditOrgModal()">Editar dados da ONG</button>
@@ -869,7 +874,7 @@ function renderAdmin() {
               <div class="admin-copy">
                 <div>
                   ${StatusBadge(item.state)}
-                  <h3>${item.name}</h3>
+                  <h2>${item.name}</h2>
                 </div>
                 <p>Estoque: <strong>${item.currentQty ?? 0}/${item.targetQty ?? 15} ${item.unit || 'un.'}</strong> • ${item.manualOverride ? 'Ajuste manual (doação externa)' : 'Cálculo automático'} • Critério: ${item.adminCriterion} • ${item.updated}</p>
               </div>
@@ -1048,7 +1053,7 @@ function renderReceipts() {
                 <strong class="confirmed">Estoque marcado ${row.confirmedStateLabel || row.targetState || 'Suficiente'} ✓</strong>
               ` : `
                 <div class="row">
-                  <select id="receipt-sel-${idx}">
+                  <select id="receipt-sel-${idx}" aria-label="Novo estado da despensa para ${row.name}">
                     <option ${row.targetState === 'Suficiente' ? 'selected' : ''}>Mudar p/ Suficiente</option>
                     <option ${row.targetState === 'Em falta' ? 'selected' : ''}>Manter Em falta</option>
                     <option>Marcar Em excesso</option>
@@ -1077,7 +1082,7 @@ function renderProfile() {
   return `
     <main>
       <header class="public-header">
-        <a href="index.html" style="text-decoration:none">${Brand()}</a>
+        <div class="brand-static">${Brand()}</div>
         <div class="header-actions">
           <a class="btn btn-outline" href="index.html">← Ver ONGs</a>
           <a class="btn btn-outline" href="login.html">Sair</a>
@@ -1133,7 +1138,7 @@ function renderProfile() {
           ${filteredHistories.map(h => `
             <article class="history-row tone-${h.tone}">
               <div>
-                <h3>${h.title}</h3>
+                <h2>${h.title}</h2>
                 <p>${h.place}</p>
                 <code>Protocolo ${h.protocol}</code>
               </div>
@@ -1722,15 +1727,35 @@ function renderApp() {
 }
 
 document.addEventListener('keydown', function(e) {
-  if (e.key !== 'Escape') return;
-  if (appState.pendingDeliveryItem) {
-    closeDeliveryConfirmModal();
-  } else if (appState.showAddItemModal) {
-    closeAddItemModal();
-  } else if (appState.openDropdownIndex !== null) {
-    appState.openDropdownIndex = null;
-    persistState();
-    renderApp();
+  if (e.key === 'Escape') {
+    if (appState.pendingDeliveryItem) {
+      closeDeliveryConfirmModal();
+    } else if (appState.showAddItemModal) {
+      closeAddItemModal();
+    } else if (appState.showEditOrgModal) {
+      closeEditOrgModal();
+    } else if (appState.openDropdownIndex !== null) {
+      appState.openDropdownIndex = null;
+      persistState();
+      renderApp();
+    }
+    return;
+  }
+
+  if (e.key === 'Tab') {
+    const dialog = document.querySelector('.modal-backdrop[role="dialog"]');
+    if (!dialog) return;
+    const focusables = dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])');
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   }
 });
 
